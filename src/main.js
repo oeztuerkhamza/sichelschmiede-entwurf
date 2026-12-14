@@ -1,0 +1,196 @@
+import './style.css';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import Lenis from 'lenis';
+import { initBooking } from './booking.js';
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+const booking = initBooking();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Smooth scroll, driven by GSAP's ticker so pinned scenes stay in sync */
+let lenis = null;
+if (!reduce) {
+  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+
+const scrollTo = target => {
+  if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.6 });
+  else document.querySelector(target)?.scrollIntoView();
+};
+
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  if (id.length < 2 || !document.querySelector(id)) return;
+  e.preventDefault();
+  if (a.dataset.guests) booking.setGuests(+a.dataset.guests);
+  scrollTo(id);
+}));
+
+/* Header turns solid after the intro; brass progress thread */
+const header = document.querySelector('.site-header');
+ScrollTrigger.create({
+  start: () => innerHeight * 0.9, end: 'max',
+  onToggle: self => header.classList.toggle('is-solid', self.isActive)
+});
+gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+/* Lantern light follows the pointer (works without motion too, it only answers the user) */
+const stage = document.querySelector('.lantern-stage');
+const light = { x: 50, y: 45 };
+const paintLight = () => {
+  stage.style.setProperty('--lx', light.x + '%');
+  stage.style.setProperty('--ly', light.y + '%');
+};
+if (stage) {
+  const move = e => {
+    const r = stage.getBoundingClientRect();
+    gsap.to(light, {
+      x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100,
+      duration: 0.7, ease: 'power3.out', overwrite: true, onUpdate: paintLight
+    });
+  };
+  stage.addEventListener('pointermove', move);
+  stage.addEventListener('pointerdown', move);
+}
+
+/* Rooms: the visual follows the chapter you are reading (also without motion) */
+const rvs = [...document.querySelectorAll('.rv')];
+const rvIndex = [...document.querySelectorAll('.rv-index li')];
+let current = 0;
+function showRoom(i) {
+  if (i === current) return;
+  const prev = rvs[current], next = rvs[i];
+  current = i;
+  rvIndex.forEach((li, n) => li.classList.toggle('is-on', n === i));
+  if (reduce) { rvs.forEach((im, n) => im.classList.toggle('is-on', n === i)); return; }
+  gsap.set(next, { zIndex: 2 });
+  gsap.set(prev, { zIndex: 1 });
+  gsap.fromTo(next, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.1, ease: 'expo.out', overwrite: true });
+  gsap.to(prev, { scale: 1.06, duration: 1.1, ease: 'expo.out' });
+}
+document.querySelectorAll('.room').forEach(room => {
+  ScrollTrigger.create({
+    trigger: room, start: 'top 55%', end: 'bottom 55%',
+    onToggle: self => self.isActive && showRoom(+room.dataset.room)
+  });
+});
+
+/* Count-up scores */
+document.querySelectorAll('.count').forEach(el => {
+  const to = parseFloat(el.dataset.to);
+  const obj = { v: reduce ? to : to - 3 };
+  ScrollTrigger.create({
+    trigger: el, start: 'top 85%', once: true,
+    onEnter: () => gsap.to(obj, { v: to, duration: reduce ? 0 : 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = obj.v.toFixed(1).replace('.', ','); } })
+  });
+});
+
+/* Everything below only runs for people who are fine with motion */
+const mm = gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+
+  /* 1 · Intro: the old photo, then lantern light opens onto today */
+  const name = SplitText.create('.intro-name', { type: 'chars', charsClass: 'char' });
+  gsap.from(name.chars, { yPercent: 60, opacity: 0, filter: 'blur(12px)', duration: 1.4, ease: 'expo.out', stagger: 0.045, delay: 0.2 });
+  gsap.from('.intro-place, .intro-years', { opacity: 0, y: 14, duration: 1.2, ease: 'power3.out', delay: 0.9, stagger: 0.15 });
+  gsap.from('.intro-old', { scale: 1.12, duration: 2.6, ease: 'power2.out' });
+
+  gsap.timeline({
+    scrollTrigger: { trigger: '.intro', start: 'top top', end: '+=160%', pin: true, scrub: 0.8, anticipatePin: 1 }
+  })
+    .to('.scroll-cue', { opacity: 0, duration: 0.1 }, 0)
+    .to('.intro-new', { clipPath: 'circle(75% at 50% 55%)', ease: 'power2.inOut', duration: 1 }, 0)
+    .fromTo('.intro-new', { scale: 1.25 }, { scale: 1, ease: 'power2.out', duration: 1 }, 0)
+    .to('.intro-old', { scale: 0.92, ease: 'none', duration: 1 }, 0)
+    .to('.y-then', { opacity: 0, y: -16, duration: 0.25 }, 0.25)
+    .fromTo('.y-now', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25 }, 0.45)
+    .to('.intro-name', { scale: 0.86, y: '-6vh', ease: 'power1.inOut', duration: 1 }, 0)
+    .to('.intro-shade', { opacity: 0.85, duration: 1 }, 0);
+
+  /* 2 · Statement: words light up as you read */
+  const words = SplitText.create('.statement-text', { type: 'words', wordsClass: 'word' });
+  gsap.to(words.words, {
+    opacity: 1, stagger: 0.1, ease: 'none',
+    scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 60%', scrub: true }
+  });
+
+  /* 3 · Am Bächle: horizontal walk along the water */
+  const track = document.querySelector('.baechle-track');
+  const dist = () => track.scrollWidth - innerWidth;
+  const walk = gsap.to(track, {
+    x: () => -dist(), ease: 'none',
+    scrollTrigger: { trigger: '.baechle', start: 'top top', end: () => '+=' + dist(), pin: '.baechle-pin', scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
+  });
+  document.querySelectorAll('.frame-in img').forEach(img => {
+    gsap.fromTo(img, { xPercent: -8 }, {
+      xPercent: 8, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.frame'), containerAnimation: walk, start: 'left right', end: 'right left', scrub: true }
+    });
+  });
+  gsap.from('.baechle-intro h2', {
+    yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.baechle', start: 'top 70%' }
+  });
+
+  /* 4 · Rooms heading */
+  gsap.from('.rooms-head > *', {
+    y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12,
+    scrollTrigger: { trigger: '.rooms-head', start: 'top 75%' }
+  });
+
+  /* 5 · Lantern: on touch screens the light wanders with the scroll */
+  if (matchMedia('(hover: none)').matches && stage) {
+    gsap.fromTo(light, { x: 15, y: 70 }, {
+      x: 85, y: 30, ease: 'none', onUpdate: paintLight,
+      scrollTrigger: { trigger: '.lantern', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  }
+  gsap.fromTo('.lantern-stage', { '--r': '5vmax' }, {
+    '--r': '17vmax', ease: 'power2.out',
+    scrollTrigger: { trigger: '.lantern', start: 'top 80%', end: 'top 10%', scrub: true }
+  });
+  gsap.from('.lantern-copy > *', {
+    y: 30, opacity: 0, stagger: 0.15, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.lantern', start: 'top 40%' }
+  });
+
+  /* Kitchen: plates drift at different depths */
+  [['.p1', -18], ['.p2', 26], ['.p3', -34]].forEach(([sel, y]) => {
+    gsap.fromTo(sel, { yPercent: -y, rotate: -y / 3 }, {
+      yPercent: y, rotate: y / 3, ease: 'none',
+      scrollTrigger: { trigger: '.kitchen', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+  gsap.from('.menu li', {
+    opacity: 0, x: -20, stagger: 0.08, duration: 0.9, ease: 'power3.out',
+    scrollTrigger: { trigger: '.menu', start: 'top 80%' }
+  });
+
+  /* Voices image slow zoom */
+  gsap.fromTo('.voices-img', { scale: 1.12, clipPath: 'inset(12% 12% 12% 12%)' }, {
+    scale: 1, clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+    scrollTrigger: { trigger: '.voices', start: 'top bottom', end: 'center center', scrub: true }
+  });
+
+  /* Section titles with Fraktur initials rise in */
+  gsap.utils.toArray('.ledger-head h2, .arrival h2').forEach(h => {
+    gsap.from(h, { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+  });
+
+  /* Footer name grows out of the dark */
+  gsap.from('.footer-name', {
+    yPercent: 30, opacity: 0, ease: 'none',
+    scrollTrigger: { trigger: '.site-footer', start: 'top bottom', end: 'bottom bottom', scrub: true }
+  });
+
+  return () => { name.revert(); words.revert(); };
+});
+
+/* Images load late: recalc pin lengths when they arrive */
+addEventListener('load', () => ScrollTrigger.refresh());

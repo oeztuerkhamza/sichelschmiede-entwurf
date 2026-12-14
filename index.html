@@ -6,11 +6,10 @@
 <title>Hotel &amp; Restaurant Sichelschmiede – Freiburg Altstadt (Entwurf)</title>
 <meta name="description" content="Hotel und Restaurant in einem Haus von 1460, mitten in der Freiburger Altstadt am Bächle. Freie Zimmer ansehen und über Booking.com buchen.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="img/favicon.png">
-<link rel="preload" href="fonts/unifrakturmaguntia-normal-5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero.webp" as="image">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<meta name="theme-color" content="#1c130d">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/unifrakturmaguntia-normal-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/geschichte.webp" as="image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -21,69 +20,203 @@
   "email": "kontakt@sichelschmiede.de",
   "checkinTime": "14:00",
   "checkoutTime": "11:00",
-  "petsAllowed": false,
-  "amenityFeature": [
-    {"@type": "LocationFeatureSpecification", "name": "Kostenloses WLAN", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Frühstücksbuffet inklusive", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Restaurant", "value": true}
-  ]
+  "petsAllowed": false
 }
 </script>
+<script type="module" src="/src/main.js"></script>
 </head>
 <body>
 
-<div class="demo-note" role="note">
-  Entwurf von Breisgau Digital – keine offizielle Website des Hotels. Die angezeigten freien Zimmer sind Beispieldaten.
-</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="site-header">
-  <a class="wordmark" href="#top" aria-label="Sichelschmiede – zum Seitenanfang">Sichelschmiede</a>
+  <a class="wordmark" href="#top" aria-label="Sichelschmiede – zum Anfang">Sichelschmiede</a>
   <nav aria-label="Hauptnavigation">
-    <ul>
-      <li><a href="#zimmer">Zimmer</a></li>
-      <li><a href="#haus">Das Haus</a></li>
-      <li><a href="#restaurant">Restaurant</a></li>
-      <li><a href="#anreise">Anreise</a></li>
-    </ul>
+    <a href="#baechle">Am Bächle</a>
+    <a href="#zimmer">Zimmer</a>
+    <a href="#restaurant">Restaurant</a>
+    <a href="#anreise">Anreise</a>
   </nav>
-  <a class="btn btn-small" href="#verfuegbarkeit">Freie Zimmer</a>
+  <a class="btn" href="#gaestebuch">Freie Zimmer</a>
 </header>
 
-<main id="top">
+<main>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <img class="hero-img" src="img/hero.webp" alt="Die Sichelschmiede an der Insel in Freiburg, davor das Bächle und Fahrräder in der Sonne" width="1920" height="1080">
-    <div class="hero-inner">
-      <p class="hero-year">erbaut 1460</p>
-      <h1 id="hero-title"><span class="hero-name">Sichelschmiede</span><span class="hero-sub">Hotel und Restaurant am Bächle, mitten in der Freiburger Altstadt</span></h1>
+  <!-- 1 · Damals / heute -->
+  <section class="intro" id="top" aria-labelledby="intro-title">
+    <div class="intro-stage">
+      <img class="intro-old" src="/img/geschichte.webp" alt="Historische Aufnahme der Gasse an der Sichelschmiede" width="1400" height="932">
+      <img class="intro-new" src="/img/hero.webp" alt="Die Sichelschmiede heute, mit Terrasse am Bächle" width="1920" height="1080">
+      <div class="intro-shade" aria-hidden="true"></div>
+      <div class="intro-copy">
+        <p class="intro-place">Freiburg im Breisgau</p>
+        <h1 id="intro-title" class="intro-name">Sichelschmiede</h1>
+        <p class="intro-years">
+          <span class="y-then">erbaut 1460</span>
+          <span class="y-now">Hotel und Restaurant, heute</span>
+        </p>
+      </div>
+      <p class="scroll-cue" aria-hidden="true"><span></span>Nach unten</p>
     </div>
-    <form class="search" id="search-form" aria-label="Freie Zimmer suchen">
-      <label>Anreise
-        <input type="date" id="f-checkin" name="checkin" required>
-      </label>
-      <label>Abreise
-        <input type="date" id="f-checkout" name="checkout" required>
-      </label>
+  </section>
+
+  <!-- 2 · Statement -->
+  <section class="statement" aria-label="Über das Haus">
+    <p class="statement-text">Tief in der Freiburger Altstadt, dort wo das Bächle direkt am Haus vorbeifließt, steht seit 1460 das Haus zur Sichelschmiede. Heute schlafen hier Gäste unter alten Balken, und unten in der Gaststube wird badisch gekocht.</p>
+  </section>
+
+  <!-- 3 · Am Bächle (horizontal) -->
+  <section class="baechle" id="baechle" aria-labelledby="baechle-title">
+    <div class="baechle-pin">
+      <div class="baechle-track">
+        <div class="baechle-intro">
+          <h2 id="baechle-title">Am Bächle</h2>
+          <p>Die Sichelschmiede liegt auf der Insel, zwischen Schwabentor und Gerberau. Im Sommer stehen die Tische auf der Terrasse über dem Wasser.</p>
+        </div>
+        <figure class="frame f-tall"><div class="frame-in"><img src="/img/terrasse-baechle.webp" alt="Terrasse mit roten Schirmen über dem Bächle" loading="lazy"></div><figcaption>Die Terrasse über dem Wasser</figcaption></figure>
+        <figure class="frame f-wide"><div class="frame-in"><img src="/img/haus-baechle.webp" alt="Die Sichelschmiede hinter dem Bächle, Fahrräder am Geländer" loading="lazy"></div><figcaption>Von gegenüber, über das Bächle</figcaption></figure>
+        <figure class="frame f-low"><div class="frame-in"><img src="/img/biergarten.webp" alt="Biergarten unter Bäumen mit Sonnenschirmen" loading="lazy"></div><figcaption>Biergarten im Sommer</figcaption></figure>
+        <figure class="frame f-tall"><div class="frame-in"><img src="/img/haus-ecke.webp" alt="Das weiße Eckhaus in der Altstadtgasse" loading="lazy"></div><figcaption>Insel 1</figcaption></figure>
+        <figure class="frame f-wide"><div class="frame-in"><img src="/img/balkon.webp" alt="Holzbalkon mit gedecktem Tisch über den Dächern" loading="lazy"></div><figcaption>Frühstück auf dem Balkon</figcaption></figure>
+        <dl class="baechle-facts">
+          <div><dt>Schwabentor</dt><dd>200 m</dd></div>
+          <div><dt>Schlossberg</dt><dd>300 m</dd></div>
+          <div><dt>Martinstor</dt><dd>450 m</dd></div>
+          <div><dt>Hauptbahnhof</dt><dd>1,2 km</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Zimmer -->
+  <section class="rooms" id="zimmer" aria-labelledby="rooms-title">
+    <div class="rooms-visual" aria-hidden="true">
+      <img class="rv is-on" data-room="0" src="/img/ez.webp" alt="" loading="lazy">
+      <img class="rv" data-room="1" src="/img/economy.webp" alt="" loading="lazy">
+      <img class="rv" data-room="2" src="/img/dz.webp" alt="" loading="lazy">
+      <img class="rv" data-room="3" src="/img/suite.webp" alt="" loading="lazy">
+      <ol class="rv-index">
+        <li class="is-on">Einzelzimmer</li><li>Economy</li><li>Doppelzimmer</li><li>Familiensuite</li>
+      </ol>
+    </div>
+    <div class="rooms-text">
+      <header class="rooms-head">
+        <h2 id="rooms-title"><span class="ini">Z</span>immer unter alten Balken</h2>
+        <p>Jedes Zimmer hat ein eigenes Bad, Flachbild-TV und kostenloses WLAN. Das Frühstücksbuffet ist immer inklusive, alle Zimmer sind Nichtraucherzimmer.</p>
+      </header>
+
+      <article class="room" data-room="0">
+        <img class="room-mobile" src="/img/ez.webp" alt="Einzelzimmer mit Holzvertäfelung und rot bezogenem Bett" loading="lazy">
+        <h3>Einzelzimmer</h3>
+        <p class="room-meta">1 Einzelbett, für 1 Person</p>
+        <p>Ein kleines, warmes Zimmer mit Holzvertäfelung, für alle, die allein in Freiburg unterwegs sind.</p>
+        <p class="room-feat">Stadtblick, eigenes Bad mit Dusche und WC, Minibar</p>
+        <p class="room-price">ab 116 € pro Nacht mit Frühstück</p>
+        <a class="btn btn-line" href="#gaestebuch" data-guests="1">Freie Tage ansehen</a>
+      </article>
+
+      <article class="room" data-room="1">
+        <img class="room-mobile" src="/img/economy.webp" alt="Doppelbett unter dunklen Dachbalken" loading="lazy">
+        <h3>Economy Doppelzimmer</h3>
+        <p class="room-meta">1 Doppelbett, 18 m², bis 2 Personen</p>
+        <p>Unter dem Dach, die dunklen Balken direkt über dem Bett. Das günstigste Zimmer für zwei.</p>
+        <p class="room-feat">Stadtblick, eigenes Bad, Minibar</p>
+        <p class="room-price">ab 116 € pro Nacht mit Frühstück</p>
+        <a class="btn btn-line" href="#gaestebuch" data-guests="2">Freie Tage ansehen</a>
+      </article>
+
+      <article class="room" data-room="2">
+        <img class="room-mobile" src="/img/dz.webp" alt="Doppelzimmer mit Holzbett und Gemälde über dem Kopfende" loading="lazy">
+        <h3>Doppelzimmer</h3>
+        <p class="room-meta">1 Doppelbett, 18 m², bis 2 Personen, 4 Zimmer im Haus</p>
+        <p>Massive Holzbetten, alte Bilder an der Wand und der Blick auf die Altstadt.</p>
+        <p class="room-feat">Stadtblick, eigenes Bad mit Dusche und WC, Minibar</p>
+        <p class="room-price">ab 143 € pro Nacht mit Frühstück</p>
+        <a class="btn btn-line" href="#gaestebuch" data-guests="2">Freie Tage ansehen</a>
+      </article>
+
+      <article class="room" data-room="3">
+        <img class="room-mobile" src="/img/suite.webp" alt="Familiensuite mit Esstisch und Fachwerkbalken" loading="lazy">
+        <h3>Familiensuite</h3>
+        <p class="room-meta">1 Doppelbett, 1 Schlafsofa, 1 Futonbett, 48 m², bis 4 Personen</p>
+        <p>Die größte Wohneinheit im Haus: Sitzecke, Esstisch und Badewanne unter dem Fachwerk.</p>
+        <p class="room-feat">Badewanne, Kühlschrank, Wasserkocher, Minibar</p>
+        <p class="room-price">ab 260 € pro Nacht mit Frühstück</p>
+        <a class="btn btn-line" href="#gaestebuch" data-guests="4">Freie Tage ansehen</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5 · Restaurant -->
+  <section class="lantern" id="restaurant" aria-labelledby="rest-title">
+    <div class="lantern-stage">
+      <img class="lantern-dark" src="/img/gaststube-gang.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="lantern-lit" src="/img/gaststube-gang.webp" alt="Die Gaststube der Sichelschmiede mit Holzdecke, Laternen und roten Bänken" loading="lazy">
+      <div class="lantern-copy">
+        <h2 id="rest-title"><span class="ini">B</span>ei Laternenlicht</h2>
+        <p>Holzdecke, Bleiglas, rote Bänke. Bewegen Sie das Licht durch die Gaststube.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kitchen" aria-labelledby="kitchen-title">
+    <img class="plate p1" src="/img/gericht-schaeufele.webp" alt="Badisches Schäufele mit Brägele" loading="lazy">
+    <img class="plate p2" src="/img/gericht-kaesespaetzle.webp" alt="Käsespätzle in der Pfanne" loading="lazy">
+    <img class="plate p3" src="/img/gericht-ochsenbaeckle.webp" alt="Ochsenbäckle mit Sauce" loading="lazy">
+    <div class="menu-card">
+      <h2 id="kitchen-title">Badisch, gutbürgerlich, nach Saison</h2>
+      <p>Dazu Spargel und Wild, wenn es Zeit dafür ist, und Weine aus Baden und dem nahen Frankreich.</p>
+      <ul class="menu">
+        <li><span>Badisches Schneckenpfännle</span><i></i><b>12,90 €</b></li>
+        <li><span>Schwarzwälder Käsespätzle mit Speck</span><i></i><b>18,90 €</b></li>
+        <li><span>Badisches Schäufele mit Brägele</span><i></i><b>21,90 €</b></li>
+        <li><span>Ochsenbäckle mit Spätzle</span><i></i><b>28,90 €</b></li>
+        <li><span>Zwiebelrostbraten mit Brägele</span><i></i><b>32,90 €</b></li>
+        <li><span>Grauer Burgunder, Kaiserstuhl, 0,25 l</span><i></i><b>6,90 €</b></li>
+      </ul>
+      <p class="menu-note">Täglich 12 bis 23 Uhr. Tische reservieren Sie unter <a href="tel:+4976135037">0761 35037</a>, nur für den Innenbereich.</p>
+    </div>
+  </section>
+
+  <!-- 6 · Gäste -->
+  <section class="voices" aria-labelledby="voices-title">
+    <img class="voices-img" src="/img/fruehstueck.webp" alt="Frühstücksbuffet in der holzgetäfelten Stube" loading="lazy">
+    <div class="voices-copy">
+      <h2 id="voices-title">Was Gäste sagen</h2>
+      <p class="big-num"><span class="count" data-to="9.7">9,7</span></p>
+      <p class="big-label">für die Lage, aus 798 Bewertungen auf Booking.com</p>
+      <dl class="scores">
+        <div><dt>Personal</dt><dd class="count" data-to="9.0">9,0</dd></div>
+        <div><dt>Sauberkeit</dt><dd class="count" data-to="8.3">8,3</dd></div>
+        <div><dt>WLAN</dt><dd class="count" data-to="8.2">8,2</dd></div>
+        <div><dt>Gesamt</dt><dd class="count" data-to="8.1">8,1</dd></div>
+      </dl>
+      <p>Frühstück gibt es jeden Morgen als Buffet, mit süßen und herzhaften Sachen.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Gästebuch -->
+  <section class="ledger" id="gaestebuch" aria-labelledby="ledger-title">
+    <div class="ledger-head">
+      <h2 id="ledger-title"><span class="ini">G</span>ästebuch</h2>
+      <p>Grüne Tage haben noch ein passendes Zimmer frei. Wählen Sie Anreise und Abreise, gebucht wird danach bei Booking.com, Ihre Daten sind dort schon eingetragen.</p>
+    </div>
+    <form class="ledger-form" id="search-form" aria-label="Freie Zimmer suchen">
+      <label>Anreise <input type="date" id="f-checkin" required></label>
+      <label>Abreise <input type="date" id="f-checkout" required></label>
       <label>Gäste
-        <select id="f-guests" name="guests">
+        <select id="f-guests">
           <option value="1">1 Person</option>
           <option value="2" selected>2 Personen</option>
           <option value="3">3 Personen</option>
           <option value="4">4 Personen</option>
         </select>
       </label>
-      <button class="btn" type="submit">Freie Zimmer anzeigen</button>
+      <button class="btn" type="submit">Zimmer suchen</button>
     </form>
-  </section>
-
-  <section class="availability" id="verfuegbarkeit" aria-labelledby="av-title">
-    <div class="av-head">
-      <h2 id="av-title">Freie Zimmer</h2>
-      <p>Grüne Tage haben noch mindestens ein passendes Zimmer frei. Tippen Sie auf Ihren Anreisetag und danach auf Ihren Abreisetag. Gebucht wird anschließend bei Booking.com, Ihre Daten sind dort schon eingetragen.</p>
-    </div>
-
-    <div class="av-grid">
-      <div class="calendar" id="calendar" aria-live="polite">
+    <div class="ledger-grid">
+      <div class="calendar">
         <div class="cal-nav">
           <button type="button" class="cal-btn" id="cal-prev" aria-label="Vorheriger Monat">‹</button>
           <button type="button" class="cal-btn" id="cal-next" aria-label="Nächster Monat">›</button>
@@ -91,107 +224,24 @@
         <div class="cal-months" id="cal-months"></div>
         <p class="cal-legend"><span class="lg lg-free"></span>frei <span class="lg lg-full"></span>ausgebucht <span class="lg lg-sel"></span>Ihr Aufenthalt</p>
       </div>
-
-      <div class="results" id="results" aria-live="polite">
-        <p class="results-empty">Wählen Sie Anreise und Abreise, dann sehen Sie hier, welche Zimmer frei sind.</p>
-      </div>
+      <div class="results" id="results" aria-live="polite"></div>
     </div>
+    <p class="demo-inline">Entwurf: Die freien Tage sind Beispieldaten. Im fertigen System kommen sie live aus dem Channel-Manager.</p>
   </section>
 
-  <section class="rooms" id="zimmer" aria-labelledby="rooms-title">
-    <div class="section-intro">
-      <h2 id="rooms-title"><span class="initial" aria-hidden="true">Z</span>immer unter alten Balken</h2>
-      <p>Jedes Zimmer hat ein eigenes Bad, Flachbild-TV und kostenloses WLAN. Das Frühstücksbuffet ist immer inklusive. Alle Zimmer sind Nichtraucherzimmer, geraucht wird auf der Terrasse.</p>
-    </div>
-    <div id="room-list"></div>
-  </section>
-
-  <section class="house" id="haus" aria-labelledby="house-title">
-    <figure class="house-photo">
-      <img src="img/geschichte.webp" alt="Historische Schwarzweißaufnahme der Gasse an der Sichelschmiede" loading="lazy" width="1400" height="932">
-      <figcaption>Die Gasse vor dem Haus, historische Aufnahme</figcaption>
-    </figure>
-    <div class="house-text">
-      <h2 id="house-title"><span class="initial" aria-hidden="true">E</span>in Haus aus dem Jahr 1460</h2>
-      <p>Die Sichelschmiede wurde 1460 als „Haus zur Sichelschmiede“ gebaut. Heute gehört sie zu den Häusern, die den Reiz der Insel ausmachen, dem kleinen Viertel zwischen Schwabentor und Gerberau.</p>
-      <p>Direkt am Haus fließt das Bächle vorbei. Im Sommer stehen die Tische auf der Terrasse über dem Wasser, drinnen sitzen Sie zwischen dunklem Holz, Bleiglasfenstern und alten Bildern an der Wand.</p>
-      <dl class="facts">
-        <div><dt>Schwabentor</dt><dd>200 m</dd></div>
-        <div><dt>Schlossberg</dt><dd>300 m</dd></div>
-        <div><dt>Martinstor</dt><dd>450 m</dd></div>
-        <div><dt>Hauptbahnhof</dt><dd>1,2 km</dd></div>
-      </dl>
-    </div>
-    <div class="house-strip">
-      <img src="img/terrasse-baechle.webp" alt="Terrasse mit roten Schirmen direkt über dem Bächle" loading="lazy" width="1024" height="683">
-      <img src="img/haus-ecke.webp" alt="Das weiße Eckhaus der Sichelschmiede in der Altstadtgasse" loading="lazy" width="1024" height="683">
-      <img src="img/balkon.webp" alt="Holzbalkon mit gedecktem Tisch und Blick über die Dächer" loading="lazy" width="1024" height="683">
-    </div>
-  </section>
-
-  <section class="restaurant" id="restaurant" aria-labelledby="rest-title">
-    <div class="rest-gallery">
-      <img class="rg-a" src="img/gaststube-gang.webp" alt="Lange Gaststube mit Holzdecke und Wandlaternen" loading="lazy" width="1400" height="933">
-      <img class="rg-b" src="img/gaststube-fenster.webp" alt="Tische vor Bleiglasfenstern in der Gaststube" loading="lazy" width="1400" height="933">
-      <img class="rg-c" src="img/kerzentisch.webp" alt="Gedeckter Tisch mit Kerzen in einer holzvertäfelten Nische" loading="lazy" width="1024" height="683">
-    </div>
-    <div class="rest-text">
-      <h2 id="rest-title"><span class="initial" aria-hidden="true">B</span>adische Küche, Weine vom Kaiserstuhl</h2>
-      <p>Im Restaurant kocht die Sichelschmiede gutbürgerlich und badisch, dazu eine Karte nach Saison mit Spargel und Wild. Die Weine kommen aus Baden und dem nahen Frankreich. Im Sommer ist der Biergarten am Bächle geöffnet.</p>
-      <p class="rest-hours">Täglich 12:00 bis 23:00 Uhr. Tische reservieren Sie telefonisch unter <a href="tel:+4976135037">0761 35037</a>, Reservierungen gibt es nur für den Innenbereich.</p>
-      <h3>Von der Karte</h3>
-      <ul class="dishes">
-        <li><span>Badisches Schäufele mit Brägele und Salat</span><span>21,90 €</span></li>
-        <li><span>Ochsenbäckle mit Spätzle und Salat</span><span>28,90 €</span></li>
-        <li><span>Schwarzwälder Käsespätzle mit Speck</span><span>18,90 €</span></li>
-        <li><span>Badisches Schneckenpfännle</span><span>12,90 €</span></li>
-        <li><span>Zwiebelrostbraten mit Brägele und Salat</span><span>32,90 €</span></li>
-      </ul>
-    </div>
-    <div class="rest-plates">
-      <img src="img/gericht-schaeufele.webp" alt="Schäufele mit Brägele" loading="lazy" width="1024" height="683">
-      <img src="img/gericht-kaesespaetzle.webp" alt="Käsespätzle in der Pfanne" loading="lazy" width="1024" height="683">
-      <img src="img/gericht-ochsenbaeckle.webp" alt="Ochsenbäckle mit Sauce" loading="lazy" width="1024" height="683">
-    </div>
-  </section>
-
-  <section class="breakfast" aria-labelledby="bf-title">
-    <img src="img/fruehstueck.webp" alt="Frühstücksbuffet mit Käse, Wurst und Gugelhupf" loading="lazy" width="1024" height="683">
-    <div>
-      <h2 id="bf-title">Frühstück ist inklusive</h2>
-      <p>Jeden Morgen gibt es ein Buffet mit süßen und herzhaften Sachen, dazu Kaffee- und Teespezialitäten. Auf Booking.com zählt das Frühstück zu den Stärken des Hauses.</p>
-    </div>
-  </section>
-
-  <section class="reviews" aria-labelledby="rev-title">
-    <h2 id="rev-title">Was Gäste sagen</h2>
-    <p class="rev-score"><strong>8,1</strong> von 10 aus 798 Bewertungen auf Booking.com</p>
-    <dl class="rev-list">
-      <div><dt>Lage</dt><dd><span class="bar" style="--v:9.7"></span>9,7</dd></div>
-      <div><dt>Personal</dt><dd><span class="bar" style="--v:9.0"></span>9,0</dd></div>
-      <div><dt>Sauberkeit</dt><dd><span class="bar" style="--v:8.3"></span>8,3</dd></div>
-      <div><dt>WLAN</dt><dd><span class="bar" style="--v:8.2"></span>8,2</dd></div>
-      <div><dt>Komfort</dt><dd><span class="bar" style="--v:8.1"></span>8,1</dd></div>
-      <div><dt>Preis-Leistung</dt><dd><span class="bar" style="--v:8.1"></span>8,1</dd></div>
-    </dl>
-  </section>
-
+  <!-- 8 · Anreise -->
   <section class="arrival" id="anreise" aria-labelledby="arr-title">
     <div>
       <h2 id="arr-title">Anreise</h2>
-      <address>
-        Hotel &amp; Restaurant Sichelschmiede<br>
-        Insel 1<br>
-        79098 Freiburg im Breisgau
-      </address>
+      <address>Insel 1<br>79098 Freiburg im Breisgau</address>
       <p><a href="tel:+4976135037">0761 35037</a><br><a href="mailto:kontakt@sichelschmiede.de">kontakt@sichelschmiede.de</a></p>
-      <p><a class="link-arrow" href="https://www.openstreetmap.org/search?query=Insel%201%2C%2079098%20Freiburg%20im%20Breisgau" target="_blank" rel="noopener">Auf der Karte öffnen</a></p>
+      <p><a href="https://www.openstreetmap.org/search?query=Insel%201%2C%2079098%20Freiburg%20im%20Breisgau" target="_blank" rel="noopener">Auf der Karte öffnen</a></p>
     </div>
     <dl class="arrival-facts">
       <div><dt>Check-in</dt><dd>14:00 bis 23:30 Uhr</dd></div>
       <div><dt>Check-out</dt><dd>10:30 bis 11:00 Uhr</dd></div>
-      <div><dt>Mit dem Zug</dt><dd>Der Hauptbahnhof liegt 1,2 km entfernt, zu Fuß etwa 15 Minuten durch die Altstadt.</dd></div>
-      <div><dt>Mit dem Auto</dt><dd>Direkt am Haus gibt es keine Parkplätze. Die Parkhäuser Schlossberg und Schwabentor sind in der Nähe. Übernachtungsgäste bekommen bei uns einen Gutschein für den günstigeren 24‑Stunden-Tarif, sagen Sie beim Check-in Bescheid. Für die Altstadt brauchen Sie eine grüne Umweltplakette.</dd></div>
+      <div><dt>Mit dem Zug</dt><dd>Vom Hauptbahnhof sind es 1,2 km, zu Fuß etwa 15 Minuten durch die Altstadt.</dd></div>
+      <div><dt>Mit dem Auto</dt><dd>Direkt am Haus gibt es keine Parkplätze. Die Parkhäuser Schlossberg und Schwabentor sind in der Nähe, Übernachtungsgäste bekommen einen Gutschein für den günstigeren 24-Stunden-Tarif. Für die Altstadt brauchen Sie eine grüne Umweltplakette.</dd></div>
       <div><dt>Gut zu wissen</dt><dd>Das Haus ist historisch und nicht barrierefrei. Haustiere sind leider nicht erlaubt.</dd></div>
     </dl>
   </section>
@@ -199,13 +249,10 @@
 </main>
 
 <footer class="site-footer">
-  <span class="wordmark wordmark-footer">Sichelschmiede</span>
-  <p>Insel 1, 79098 Freiburg im Breisgau</p>
-  <p class="footer-links"><a href="#impressum">Impressum</a> <a href="#datenschutz">Datenschutz</a></p>
-  <p class="footer-demo">Entwurf von Breisgau Digital. Fotos und Inhalte: Hotel &amp; Restaurant Sichelschmiede.</p>
+  <p class="footer-name">Sichelschmiede</p>
+  <p>Hotel &amp; Restaurant, Insel 1, 79098 Freiburg im Breisgau</p>
+  <p class="footer-demo">Entwurf von Breisgau Digital, keine offizielle Website des Hotels. Fotos und Inhalte: Hotel &amp; Restaurant Sichelschmiede.</p>
 </footer>
 
-<script src="js/availability-mock.js"></script>
-<script src="js/app.js"></script>
 </body>
 </html>
