@@ -4,11 +4,19 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initBooking } from './booking.js';
+import { initSpeisekarte } from './speisekarte.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const booking = initBooking();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+initSpeisekarte({
+  onShow: panel => {
+    if (!reduce) gsap.from(panel.querySelectorAll('h3, li'), { opacity: 0, y: 12, duration: 0.6, ease: 'power3.out', stagger: 0.025, overwrite: true });
+    ScrollTrigger.refresh();
+  }
+});
 
 /* Smooth scroll, driven by GSAP's ticker so pinned scenes stay in sync */
 let lenis = null;
@@ -161,15 +169,22 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   });
 
   /* Kitchen: plates drift at different depths */
-  [['.p1', -18], ['.p2', 26], ['.p3', -34]].forEach(([sel, y]) => {
+  [['.p1', -18], ['.p2', 26], ['.p3', -34], ['.p4', 20]].forEach(([sel, y]) => {
     gsap.fromTo(sel, { yPercent: -y, rotate: -y / 3 }, {
       yPercent: y, rotate: y / 3, ease: 'none',
       scrollTrigger: { trigger: '.kitchen', start: 'top bottom', end: 'bottom top', scrub: true }
     });
   });
-  gsap.from('.menu li', {
-    opacity: 0, x: -20, stagger: 0.08, duration: 0.9, ease: 'power3.out',
-    scrollTrigger: { trigger: '.menu', start: 'top 80%' }
+  /* Gaststube: photos drift at their own pace */
+  [['.st-1', -6], ['.st-2', 10], ['.st-3', -12], ['.st-4', 16]].forEach(([sel, y]) => {
+    gsap.fromTo(sel + ' img', { yPercent: -y / 2, scale: 1.12 }, {
+      yPercent: y / 2, scale: 1.12, ease: 'none',
+      scrollTrigger: { trigger: sel, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+  gsap.from('.stube-text > *', {
+    y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12,
+    scrollTrigger: { trigger: '.stube', start: 'top 70%' }
   });
 
   /* Voices image slow zoom */

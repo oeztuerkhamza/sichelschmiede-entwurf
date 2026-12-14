@@ -35,8 +35,8 @@
   <a class="wordmark" href="#top" aria-label="Sichelschmiede – zum Anfang">Sichelschmiede</a>
   <nav aria-label="Hauptnavigation">
     <a href="#baechle">Am Bächle</a>
-    <a href="#zimmer">Zimmer</a>
     <a href="#restaurant">Restaurant</a>
+    <a href="#zimmer">Zimmer</a>
     <a href="#anreise">Anreise</a>
   </nav>
   <a class="btn" href="#gaestebuch">Freie Zimmer</a>
@@ -90,7 +90,54 @@
     </div>
   </section>
 
-  <!-- 4 · Zimmer -->
+  <!-- 4 · Restaurant -->
+  <section class="lantern" id="restaurant" aria-labelledby="rest-title">
+    <div class="lantern-stage">
+      <img class="lantern-dark" src="/img/gaststube-gang.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="lantern-lit" src="/img/gaststube-gang.webp" alt="Die Gaststube der Sichelschmiede mit Holzdecke, Laternen und roten Bänken" loading="lazy">
+      <div class="lantern-copy">
+        <p class="lantern-kicker">Restaurant Sichelschmiede</p>
+        <h2 id="rest-title"><span class="ini">B</span>ei Laternenlicht</h2>
+        <p>Badische Küche in der alten Gaststube, im Sommer auf der Terrasse über dem Bächle. Bewegen Sie das Licht durch den Raum.</p>
+        <dl class="lantern-facts">
+          <div><dt>Geöffnet</dt><dd>täglich 12 bis 23 Uhr</dd></div>
+          <div><dt>Küche</dt><dd>badisch, nach Saison</dd></div>
+          <div><dt>Plätze</dt><dd>Gaststube, Terrasse, Biergarten</dd></div>
+        </dl>
+        <div class="lantern-cta">
+          <a class="btn" href="tel:+4976135037">Tisch reservieren</a>
+          <a class="btn btn-ghost" href="#speisekarte">Speisekarte ansehen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stube" aria-labelledby="stube-title">
+    <div class="stube-text">
+      <h2 id="stube-title">Die Gaststube</h2>
+      <p>Fachwerk und dunkles Holz, rote Eckbänke, bunte Bleiglasfenster und Bilder an jeder freien Stelle der Wand. Abends brennen Kerzen und Laternen auf den Tischen.</p>
+    </div>
+    <figure class="st st-1"><div class="st-in"><img src="/img/gaststube-nische.webp" alt="Eckbank mit gedecktem Tisch, an der Wand gerahmte Bilder" loading="lazy"></div><figcaption>Die Eckbank</figcaption></figure>
+    <figure class="st st-2"><div class="st-in"><img src="/img/kerzentisch.webp" alt="Gedeckter Tisch mit Kerzen unter Fachwerkbalken" loading="lazy"></div><figcaption>Abends bei Kerzenlicht</figcaption></figure>
+    <figure class="st st-3"><div class="st-in"><img src="/img/bar.webp" alt="Holztheke mit Barhockern und Laterne" loading="lazy"></div><figcaption>Die Theke</figcaption></figure>
+    <figure class="st st-4"><div class="st-in"><img src="/img/gaststube-fenster.webp" alt="Buntes Bleiglasfenster über einem runden Tisch" loading="lazy"></div><figcaption>Bleiglas und Holz</figcaption></figure>
+  </section>
+
+  <section class="kitchen" id="speisekarte" aria-labelledby="kitchen-title">
+    <img class="plate p1" src="/img/gericht-schaeufele.webp" alt="Badisches Schäufele mit Brägele" loading="lazy">
+    <img class="plate p2" src="/img/gericht-kaesespaetzle.webp" alt="Käsespätzle in der Pfanne" loading="lazy">
+    <img class="plate p3" src="/img/gericht-ochsenbaeckle.webp" alt="Ochsenbäckle mit Sauce" loading="lazy">
+    <img class="plate p4" src="/img/gericht-maultaschen.webp" alt="Maultaschen mit geschmelzten Zwiebeln" loading="lazy">
+    <div class="menu-card">
+      <h2 id="kitchen-title"><span class="ini">S</span>peisekarte</h2>
+      <p>Badisch und gutbürgerlich, dazu Spargel und Wild, wenn es Zeit dafür ist. Die offenen Weine kommen aus Baden, viele vom Kaiserstuhl.</p>
+      <div class="sk-tabs" role="tablist" aria-label="Speisekarte"></div>
+      <div class="sk-panel" role="tabpanel" tabindex="0"></div>
+      <p class="menu-note">Tische reservieren Sie telefonisch unter <a href="tel:+4976135037">0761 35037</a>, nur für den Innenbereich. Terrasse und Biergarten ohne Reservierung.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Zimmer -->
   <section class="rooms" id="zimmer" aria-labelledby="rooms-title">
     <div class="rooms-visual" aria-hidden="true">
       <img class="rv is-on" data-room="0" src="/img/ez.webp" alt="" loading="lazy">
@@ -146,37 +193,6 @@
         <p class="room-price">ab 260 € pro Nacht mit Frühstück</p>
         <a class="btn btn-line" href="#gaestebuch" data-guests="4">Freie Tage ansehen</a>
       </article>
-    </div>
-  </section>
-
-  <!-- 5 · Restaurant -->
-  <section class="lantern" id="restaurant" aria-labelledby="rest-title">
-    <div class="lantern-stage">
-      <img class="lantern-dark" src="/img/gaststube-gang.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="lantern-lit" src="/img/gaststube-gang.webp" alt="Die Gaststube der Sichelschmiede mit Holzdecke, Laternen und roten Bänken" loading="lazy">
-      <div class="lantern-copy">
-        <h2 id="rest-title"><span class="ini">B</span>ei Laternenlicht</h2>
-        <p>Holzdecke, Bleiglas, rote Bänke. Bewegen Sie das Licht durch die Gaststube.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="kitchen" aria-labelledby="kitchen-title">
-    <img class="plate p1" src="/img/gericht-schaeufele.webp" alt="Badisches Schäufele mit Brägele" loading="lazy">
-    <img class="plate p2" src="/img/gericht-kaesespaetzle.webp" alt="Käsespätzle in der Pfanne" loading="lazy">
-    <img class="plate p3" src="/img/gericht-ochsenbaeckle.webp" alt="Ochsenbäckle mit Sauce" loading="lazy">
-    <div class="menu-card">
-      <h2 id="kitchen-title">Badisch, gutbürgerlich, nach Saison</h2>
-      <p>Dazu Spargel und Wild, wenn es Zeit dafür ist, und Weine aus Baden und dem nahen Frankreich.</p>
-      <ul class="menu">
-        <li><span>Badisches Schneckenpfännle</span><i></i><b>12,90 €</b></li>
-        <li><span>Schwarzwälder Käsespätzle mit Speck</span><i></i><b>18,90 €</b></li>
-        <li><span>Badisches Schäufele mit Brägele</span><i></i><b>21,90 €</b></li>
-        <li><span>Ochsenbäckle mit Spätzle</span><i></i><b>28,90 €</b></li>
-        <li><span>Zwiebelrostbraten mit Brägele</span><i></i><b>32,90 €</b></li>
-        <li><span>Grauer Burgunder, Kaiserstuhl, 0,25 l</span><i></i><b>6,90 €</b></li>
-      </ul>
-      <p class="menu-note">Täglich 12 bis 23 Uhr. Tische reservieren Sie unter <a href="tel:+4976135037">0761 35037</a>, nur für den Innenbereich.</p>
     </div>
   </section>
 
