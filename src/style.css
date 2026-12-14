@@ -221,6 +221,8 @@ p { margin: 0 0 1em; }
 .menu-card { position: relative; z-index: 2; width: min(62rem, 100%); padding: clamp(2rem, 4vw, 3.5rem); background: rgba(28, 19, 13, 0.78); backdrop-filter: blur(6px); border: 1px solid rgba(195, 154, 74, 0.35); }
 .menu-card h2 { font-size: var(--step-3); color: var(--glut); margin-bottom: 1rem; }
 .menu-card h2 .ini { color: var(--messing); }
+.sk-digital { margin: 1.4rem 0 0.5rem; }
+.sk-langs { font-size: 0.9rem; opacity: 0.6; margin: 0; }
 .sk-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.8rem 0 0.4rem; }
 .sk-tab {
   font: 700 0.95rem/1 var(--f-body); color: var(--glut); cursor: pointer;
