@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel &amp; Restaurant Sichelschmiede – Freiburg Altstadt (Entwurf)</title>
+<meta name="description" content="Hotel und Restaurant in einem Haus von 1460, mitten in der Freiburger Altstadt am Bächle. Freie Zimmer ansehen und über Booking.com buchen.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/unifrakturmaguntia-normal-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  "name": "Hotel & Restaurant Sichelschmiede",
+  "address": {"@type": "PostalAddress", "streetAddress": "Insel 1", "postalCode": "79098", "addressLocality": "Freiburg im Breisgau", "addressCountry": "DE"},
+  "telephone": "+49 761 35037",
+  "email": "kontakt@sichelschmiede.de",
+  "checkinTime": "14:00",
+  "checkoutTime": "11:00",
+  "petsAllowed": false,
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Kostenloses WLAN", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Frühstücksbuffet inklusive", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Restaurant", "value": true}
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="demo-note" role="note">
+  Entwurf von Breisgau Digital – keine offizielle Website des Hotels. Die angezeigten freien Zimmer sind Beispieldaten.
+</div>
+
+<header class="site-header">
+  <a class="wordmark" href="#top" aria-label="Sichelschmiede – zum Seitenanfang">Sichelschmiede</a>
+  <nav aria-label="Hauptnavigation">
+    <ul>
+      <li><a href="#zimmer">Zimmer</a></li>
+      <li><a href="#haus">Das Haus</a></li>
+      <li><a href="#restaurant">Restaurant</a></li>
+      <li><a href="#anreise">Anreise</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-small" href="#verfuegbarkeit">Freie Zimmer</a>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="img/hero.webp" alt="Die Sichelschmiede an der Insel in Freiburg, davor das Bächle und Fahrräder in der Sonne" width="1920" height="1080">
+    <div class="hero-inner">
+      <p class="hero-year">erbaut 1460</p>
+      <h1 id="hero-title"><span class="hero-name">Sichelschmiede</span><span class="hero-sub">Hotel und Restaurant am Bächle, mitten in der Freiburger Altstadt</span></h1>
+    </div>
+    <form class="search" id="search-form" aria-label="Freie Zimmer suchen">
+      <label>Anreise
+        <input type="date" id="f-checkin" name="checkin" required>
+      </label>
+      <label>Abreise
+        <input type="date" id="f-checkout" name="checkout" required>
+      </label>
+      <label>Gäste
+        <select id="f-guests" name="guests">
+          <option value="1">1 Person</option>
+          <option value="2" selected>2 Personen</option>
+          <option value="3">3 Personen</option>
+          <option value="4">4 Personen</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Freie Zimmer anzeigen</button>
+    </form>
+  </section>
+
+  <section class="availability" id="verfuegbarkeit" aria-labelledby="av-title">
+    <div class="av-head">
+      <h2 id="av-title">Freie Zimmer</h2>
+      <p>Grüne Tage haben noch mindestens ein passendes Zimmer frei. Tippen Sie auf Ihren Anreisetag und danach auf Ihren Abreisetag. Gebucht wird anschließend bei Booking.com, Ihre Daten sind dort schon eingetragen.</p>
+    </div>
+
+    <div class="av-grid">
+      <div class="calendar" id="calendar" aria-live="polite">
+        <div class="cal-nav">
+          <button type="button" class="cal-btn" id="cal-prev" aria-label="Vorheriger Monat">‹</button>
+          <button type="button" class="cal-btn" id="cal-next" aria-label="Nächster Monat">›</button>
+        </div>
+        <div class="cal-months" id="cal-months"></div>
+        <p class="cal-legend"><span class="lg lg-free"></span>frei <span class="lg lg-full"></span>ausgebucht <span class="lg lg-sel"></span>Ihr Aufenthalt</p>
+      </div>
+
+      <div class="results" id="results" aria-live="polite">
+        <p class="results-empty">Wählen Sie Anreise und Abreise, dann sehen Sie hier, welche Zimmer frei sind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rooms" id="zimmer" aria-labelledby="rooms-title">
+    <div class="section-intro">
+      <h2 id="rooms-title"><span class="initial" aria-hidden="true">Z</span>immer unter alten Balken</h2>
+      <p>Jedes Zimmer hat ein eigenes Bad, Flachbild-TV und kostenloses WLAN. Das Frühstücksbuffet ist immer inklusive. Alle Zimmer sind Nichtraucherzimmer, geraucht wird auf der Terrasse.</p>
+    </div>
+    <div id="room-list"></div>
+  </section>
+
+  <section class="house" id="haus" aria-labelledby="house-title">
+    <figure class="house-photo">
+      <img src="img/geschichte.webp" alt="Historische Schwarzweißaufnahme der Gasse an der Sichelschmiede" loading="lazy" width="1400" height="932">
+      <figcaption>Die Gasse vor dem Haus, historische Aufnahme</figcaption>
+    </figure>
+    <div class="house-text">
+      <h2 id="house-title"><span class="initial" aria-hidden="true">E</span>in Haus aus dem Jahr 1460</h2>
+      <p>Die Sichelschmiede wurde 1460 als „Haus zur Sichelschmiede“ gebaut. Heute gehört sie zu den Häusern, die den Reiz der Insel ausmachen, dem kleinen Viertel zwischen Schwabentor und Gerberau.</p>
+      <p>Direkt am Haus fließt das Bächle vorbei. Im Sommer stehen die Tische auf der Terrasse über dem Wasser, drinnen sitzen Sie zwischen dunklem Holz, Bleiglasfenstern und alten Bildern an der Wand.</p>
+      <dl class="facts">
+        <div><dt>Schwabentor</dt><dd>200 m</dd></div>
+        <div><dt>Schlossberg</dt><dd>300 m</dd></div>
+        <div><dt>Martinstor</dt><dd>450 m</dd></div>
+        <div><dt>Hauptbahnhof</dt><dd>1,2 km</dd></div>
+      </dl>
+    </div>
+    <div class="house-strip">
+      <img src="img/terrasse-baechle.webp" alt="Terrasse mit roten Schirmen direkt über dem Bächle" loading="lazy" width="1024" height="683">
+      <img src="img/haus-ecke.webp" alt="Das weiße Eckhaus der Sichelschmiede in der Altstadtgasse" loading="lazy" width="1024" height="683">
+      <img src="img/balkon.webp" alt="Holzbalkon mit gedecktem Tisch und Blick über die Dächer" loading="lazy" width="1024" height="683">
+    </div>
+  </section>
+
+  <section class="restaurant" id="restaurant" aria-labelledby="rest-title">
+    <div class="rest-gallery">
+      <img class="rg-a" src="img/gaststube-gang.webp" alt="Lange Gaststube mit Holzdecke und Wandlaternen" loading="lazy" width="1400" height="933">
+      <img class="rg-b" src="img/gaststube-fenster.webp" alt="Tische vor Bleiglasfenstern in der Gaststube" loading="lazy" width="1400" height="933">
+      <img class="rg-c" src="img/kerzentisch.webp" alt="Gedeckter Tisch mit Kerzen in einer holzvertäfelten Nische" loading="lazy" width="1024" height="683">
+    </div>
+    <div class="rest-text">
+      <h2 id="rest-title"><span class="initial" aria-hidden="true">B</span>adische Küche, Weine vom Kaiserstuhl</h2>
+      <p>Im Restaurant kocht die Sichelschmiede gutbürgerlich und badisch, dazu eine Karte nach Saison mit Spargel und Wild. Die Weine kommen aus Baden und dem nahen Frankreich. Im Sommer ist der Biergarten am Bächle geöffnet.</p>
+      <p class="rest-hours">Täglich 12:00 bis 23:00 Uhr. Tische reservieren Sie telefonisch unter <a href="tel:+4976135037">0761 35037</a>, Reservierungen gibt es nur für den Innenbereich.</p>
+      <h3>Von der Karte</h3>
+      <ul class="dishes">
+        <li><span>Badisches Schäufele mit Brägele und Salat</span><span>21,90 €</span></li>
+        <li><span>Ochsenbäckle mit Spätzle und Salat</span><span>28,90 €</span></li>
+        <li><span>Schwarzwälder Käsespätzle mit Speck</span><span>18,90 €</span></li>
+        <li><span>Badisches Schneckenpfännle</span><span>12,90 €</span></li>
+        <li><span>Zwiebelrostbraten mit Brägele und Salat</span><span>32,90 €</span></li>
+      </ul>
+    </div>
+    <div class="rest-plates">
+      <img src="img/gericht-schaeufele.webp" alt="Schäufele mit Brägele" loading="lazy" width="1024" height="683">
+      <img src="img/gericht-kaesespaetzle.webp" alt="Käsespätzle in der Pfanne" loading="lazy" width="1024" height="683">
+      <img src="img/gericht-ochsenbaeckle.webp" alt="Ochsenbäckle mit Sauce" loading="lazy" width="1024" height="683">
+    </div>
+  </section>
+
+  <section class="breakfast" aria-labelledby="bf-title">
+    <img src="img/fruehstueck.webp" alt="Frühstücksbuffet mit Käse, Wurst und Gugelhupf" loading="lazy" width="1024" height="683">
+    <div>
+      <h2 id="bf-title">Frühstück ist inklusive</h2>
+      <p>Jeden Morgen gibt es ein Buffet mit süßen und herzhaften Sachen, dazu Kaffee- und Teespezialitäten. Auf Booking.com zählt das Frühstück zu den Stärken des Hauses.</p>
+    </div>
+  </section>
+
+  <section class="reviews" aria-labelledby="rev-title">
+    <h2 id="rev-title">Was Gäste sagen</h2>
+    <p class="rev-score"><strong>8,1</strong> von 10 aus 798 Bewertungen auf Booking.com</p>
+    <dl class="rev-list">
+      <div><dt>Lage</dt><dd><span class="bar" style="--v:9.7"></span>9,7</dd></div>
+      <div><dt>Personal</dt><dd><span class="bar" style="--v:9.0"></span>9,0</dd></div>
+      <div><dt>Sauberkeit</dt><dd><span class="bar" style="--v:8.3"></span>8,3</dd></div>
+      <div><dt>WLAN</dt><dd><span class="bar" style="--v:8.2"></span>8,2</dd></div>
+      <div><dt>Komfort</dt><dd><span class="bar" style="--v:8.1"></span>8,1</dd></div>
+      <div><dt>Preis-Leistung</dt><dd><span class="bar" style="--v:8.1"></span>8,1</dd></div>
+    </dl>
+  </section>
+
+  <section class="arrival" id="anreise" aria-labelledby="arr-title">
+    <div>
+      <h2 id="arr-title">Anreise</h2>
+      <address>
+        Hotel &amp; Restaurant Sichelschmiede<br>
+        Insel 1<br>
+        79098 Freiburg im Breisgau
+      </address>
+      <p><a href="tel:+4976135037">0761 35037</a><br><a href="mailto:kontakt@sichelschmiede.de">kontakt@sichelschmiede.de</a></p>
+      <p><a class="link-arrow" href="https://www.openstreetmap.org/search?query=Insel%201%2C%2079098%20Freiburg%20im%20Breisgau" target="_blank" rel="noopener">Auf der Karte öffnen</a></p>
+    </div>
+    <dl class="arrival-facts">
+      <div><dt>Check-in</dt><dd>14:00 bis 23:30 Uhr</dd></div>
+      <div><dt>Check-out</dt><dd>10:30 bis 11:00 Uhr</dd></div>
+      <div><dt>Mit dem Zug</dt><dd>Der Hauptbahnhof liegt 1,2 km entfernt, zu Fuß etwa 15 Minuten durch die Altstadt.</dd></div>
+      <div><dt>Mit dem Auto</dt><dd>Direkt am Haus gibt es keine Parkplätze. Die Parkhäuser Schlossberg und Schwabentor sind in der Nähe. Übernachtungsgäste bekommen bei uns einen Gutschein für den günstigeren 24‑Stunden-Tarif, sagen Sie beim Check-in Bescheid. Für die Altstadt brauchen Sie eine grüne Umweltplakette.</dd></div>
+      <div><dt>Gut zu wissen</dt><dd>Das Haus ist historisch und nicht barrierefrei. Haustiere sind leider nicht erlaubt.</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span class="wordmark wordmark-footer">Sichelschmiede</span>
+  <p>Insel 1, 79098 Freiburg im Breisgau</p>
+  <p class="footer-links"><a href="#impressum">Impressum</a> <a href="#datenschutz">Datenschutz</a></p>
+  <p class="footer-demo">Entwurf von Breisgau Digital. Fotos und Inhalte: Hotel &amp; Restaurant Sichelschmiede.</p>
+</footer>
+
+<script src="js/availability-mock.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
