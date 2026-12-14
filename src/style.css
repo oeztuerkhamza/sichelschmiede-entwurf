@@ -61,6 +61,14 @@ p { margin: 0 0 1em; }
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; }
 .progress span { display: block; height: 100%; background: var(--messing); transform-origin: 0 50%; transform: scaleX(0); }
 
+/* Always-visible draft notice */
+.draft-badge {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 70; margin: 0;
+  padding: 0.45rem 0.8rem; border-radius: 999px;
+  background: rgba(28, 19, 13, 0.85); color: var(--glut); backdrop-filter: blur(6px);
+  font-size: 0.8rem; line-height: 1.2; max-width: calc(100vw - 2rem);
+}
+
 /* Header */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
