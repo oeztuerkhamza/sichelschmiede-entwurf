@@ -12,6 +12,8 @@ const CONSENT = 'g-consent';
 async function fetchPlace() {
   const res = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=${G_LANG}`, {
     headers: { 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri' },
+    // The key is restricted to this site's path; send the full page URL, not only the origin.
+    referrerPolicy: 'no-referrer-when-downgrade',
   });
   if (!res.ok) throw new Error(`Places API ${res.status}`);
   return res.json();
