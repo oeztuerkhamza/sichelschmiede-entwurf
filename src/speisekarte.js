@@ -50,9 +50,12 @@ export async function initSpeisekarte({ onShow } = {}) {
       wrap.appendChild(el('h3', null, g.title));
       if (g.note) wrap.appendChild(el('p', 'sk-note', g.note));
       const ul = el('ul');
-      g.items.forEach(([name, price, desc]) => {
+      g.items.forEach(([name, price, desc, num]) => {
         const li = el('li');
-        li.appendChild(el('span', null, name));
+        const label = el('span');
+        if (num) { const n = el('i', 'sk-num', num); n.dir = 'ltr'; label.append(n, ' '); }
+        label.append(name);
+        li.appendChild(label);
         const b = el('b', null, price);
         b.dir = 'ltr';
         li.appendChild(b);

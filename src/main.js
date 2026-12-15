@@ -68,25 +68,6 @@ ScrollTrigger.create({
 });
 gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
-/* Lantern light follows the pointer (works without motion too, it only answers the user) */
-const stage = document.querySelector('.lantern-stage');
-const light = { x: 50, y: 45 };
-const paintLight = () => {
-  stage.style.setProperty('--lx', light.x + '%');
-  stage.style.setProperty('--ly', light.y + '%');
-};
-if (stage) {
-  const move = e => {
-    const r = stage.getBoundingClientRect();
-    gsap.to(light, {
-      x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100,
-      duration: 0.7, ease: 'power3.out', overwrite: true, onUpdate: paintLight
-    });
-  };
-  stage.addEventListener('pointermove', move);
-  stage.addEventListener('pointerdown', move);
-}
-
 /* Rooms: the visual follows the chapter you are reading (also without motion) */
 const rvs = [...document.querySelectorAll('.rv')];
 const roomEls = [...document.querySelectorAll('.room')];
@@ -144,7 +125,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     .to('.reel-lane', { scale: 1.06, ease: 'none', duration: 1 }, 0)
     .to('.y-then', { opacity: 0, y: -16, duration: 0.25 }, 0.25)
     .fromTo('.y-now', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25 }, 0.45)
-    .to('.intro-name', { scale: 0.86, y: '-6vh', ease: 'power1.inOut', duration: 1 }, 0)
+    .to('.intro-name', { scale: 0.86, ease: 'power1.inOut', duration: 1 }, 0)
     .to('.intro-shade', { opacity: 0.85, duration: 1 }, 0);
 
   /* 2 · Statement: words light up as you read */
@@ -165,16 +146,10 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     scrollTrigger: { trigger: '.rooms-head', start: 'top 75%' }
   });
 
-  /* 5 · Lantern: on touch screens the light wanders with the scroll */
-  if (matchMedia('(hover: none)').matches && stage) {
-    gsap.fromTo(light, { x: 15, y: 70 }, {
-      x: 85, y: 30, ease: 'none', onUpdate: paintLight,
-      scrollTrigger: { trigger: '.lantern', start: 'top bottom', end: 'bottom top', scrub: true }
-    });
-  }
-  gsap.fromTo('.lantern-stage', { '--r': '5vmax' }, {
-    '--r': '17vmax', ease: 'power2.out',
-    scrollTrigger: { trigger: '.lantern', start: 'top 80%', end: 'top 10%', scrub: true }
+  /* 5 · Restaurant: the room settles into view */
+  gsap.fromTo('.lantern-lit', { scale: 1.15 }, {
+    scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.lantern', start: 'top bottom', end: 'bottom bottom', scrub: true }
   });
   gsap.from('.lantern-copy > *', {
     y: 30, opacity: 0, stagger: 0.15, duration: 1.2, ease: 'expo.out',

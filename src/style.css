@@ -14,7 +14,7 @@
   --ink: #241912;
   --muted: #6b5d52;
 
-  --f-frak: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+  --f-frak: 'Pirata One', 'Old English Text MT', serif;
   --f-head: 'Alegreya', Georgia, serif;
   --f-body: 'Alegreya Sans', 'Segoe UI', sans-serif;
 
@@ -98,6 +98,11 @@ p { margin: 0 0 1em; }
 
 /* 1 · Intro */
 .intro { height: 100vh; height: 100svh; position: relative; background: var(--nacht); }
+/* Phones: fill the tall viewport too, so no light strip shows when the browser bar slides away; content stays centred in the small one */
+@supports (height: 100lvh) {
+  .intro { height: 100lvh; }
+  .intro-stage { padding-bottom: calc(100lvh - 100svh); }
+}
 .intro-stage { position: relative; height: 100%; overflow: hidden; display: grid; place-items: center; }
 .intro-reel { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: var(--nacht); }
 .reel-lane { position: relative; overflow: hidden; background: var(--nacht); }
@@ -119,7 +124,7 @@ img.reel-fg { transform-origin: 50% 60%; }
 .intro-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 52%, rgba(28,19,13,0.5) 0%, rgba(28,19,13,0.2) 60%, rgba(28,19,13,0) 100%), linear-gradient(rgba(28,19,13,0.55), rgba(28,19,13,0) 22%, rgba(28,19,13,0) 70%, rgba(28,19,13,0.75)); }
 .intro-copy { position: relative; text-align: center; color: var(--kalk); padding: 0 var(--gutter); }
 .intro-place, .intro-years { text-shadow: 0 1px 18px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.6); }
-.intro-place { font-family: var(--f-head); font-style: italic; font-size: var(--step-1); color: var(--glut); margin-bottom: 0.4rem; }
+.intro-place { font-family: var(--f-head); font-style: italic; font-size: var(--step-1); color: var(--glut); margin-bottom: 1rem; }
 .intro-name {
   font-family: var(--f-frak); font-weight: 400;
   font-size: clamp(3.4rem, 1rem + 11vw, 12.5rem); line-height: 0.9;
@@ -130,6 +135,7 @@ img.reel-fg { transform-origin: 50% 60%; }
 .intro-years span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .y-now { opacity: 0; }
 .scroll-cue { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--kalk); font-size: 0.9rem; opacity: 0.75; display: grid; justify-items: center; gap: 0.6rem; margin: 0; }
+@supports (height: 100lvh) { .scroll-cue { bottom: calc(2rem + 100lvh - 100svh); } }
 .scroll-cue span { width: 1px; height: 3rem; background: linear-gradient(var(--kalk), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
 @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
@@ -186,15 +192,10 @@ img.reel-fg { transform-origin: 50% 60%; }
 
 /* 5 · Lantern */
 .lantern { position: relative; background: #000; }
-.lantern-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; cursor: crosshair; --lx: 50%; --ly: 45%; --r: 17vmax; }
-.lantern-dark, .lantern-lit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.lantern-dark { filter: brightness(0.1) saturate(0.5); }
-.lantern-lit {
-  -webkit-mask-image: radial-gradient(circle var(--r) at var(--lx) var(--ly), #000 0%, rgba(0,0,0,0.9) 40%, transparent 100%);
-          mask-image: radial-gradient(circle var(--r) at var(--lx) var(--ly), #000 0%, rgba(0,0,0,0.9) 40%, transparent 100%);
-  filter: saturate(1.1) contrast(1.05);
-}
-.lantern-copy { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(2rem, 8vh, 5rem); color: var(--kalk); max-width: 30rem; pointer-events: none; }
+.lantern-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.lantern-lit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lantern-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 70%), linear-gradient(to right, rgba(0,0,0,0.5), rgba(0,0,0,0) 55%); }
+.lantern-copy { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(2rem, 8vh, 5rem); color: var(--kalk); max-width: 30rem; pointer-events: none; }
 .lantern-copy h2 { color: var(--glut); margin-bottom: 0.8rem; }
 .lantern-copy .ini { color: var(--messing); }
 .lantern-copy p { font-size: var(--step-1); line-height: 1.4; opacity: 0.85; }
@@ -203,6 +204,16 @@ img.reel-fg { transform-origin: 50% 60%; }
 .lantern-facts dt { font-size: 0.85rem; color: var(--messing); }
 .lantern-facts dd { margin: 0; font-weight: 500; }
 .lantern-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; pointer-events: auto; }
+/* Phones: the room on top, the words below it on black, not over it */
+@media (max-width: 960px) {
+  .lantern-stage { height: auto; padding-top: 72vh; padding-top: 72svh; }
+  .lantern-lit { inset: 0 0 auto 0; height: 72vh; height: 72svh; }
+  .lantern-stage::after { inset: auto 0 auto 0; top: 50vh; top: 50svh; height: 22vh; height: 22svh; background: linear-gradient(rgba(0,0,0,0), #000); pointer-events: none; }
+  .lantern-copy, [dir="rtl"] .lantern-copy { position: relative; z-index: 1; left: auto; right: auto; bottom: auto; max-width: none; margin-top: -3rem; padding: 0 var(--gutter) 4.5rem; }
+  .lantern-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+  .lantern-facts div:last-child { grid-column: 1 / -1; }
+  .lantern-cta a[href^="tel"] { display: none; }
+}
 
 /* Die Gaststube */
 .stube {
@@ -254,6 +265,8 @@ img.reel-fg { transform-origin: 50% 60%; }
 .sk-group li { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dotted rgba(240, 217, 168, 0.22); }
 .sk-group b { font-family: var(--f-head); color: var(--glut); white-space: nowrap; }
 .sk-group small { grid-column: 1 / -1; font-size: 0.92rem; opacity: 0.65; }
+/* Number from the printed menu, for ordering */
+.sk-num { font-style: normal; font-weight: 700; color: var(--messing); font-variant-numeric: tabular-nums; margin-inline-end: 0.35em; }
 .menu { list-style: none; padding: 0; margin: 1.6rem 0; }
 .menu li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.5rem 0; }
 .menu i { flex: 1; border-bottom: 1px dotted rgba(240, 217, 168, 0.4); transform: translateY(-0.3em); }
