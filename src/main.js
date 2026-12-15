@@ -39,6 +39,13 @@ if (!reduce) {
   gsap.ticker.lagSmoothing(0);
 }
 
+/* Impressum and Datenschutz sit folded at the bottom; a link to them unfolds them */
+const openLegal = id => {
+  const d = document.querySelector(id);
+  if (d?.tagName === 'DETAILS' && !d.open) { d.open = true; ScrollTrigger.refresh(); }
+};
+if (location.hash) openLegal(location.hash);
+
 const scrollTo = target => {
   if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.6 });
   else document.querySelector(target)?.scrollIntoView();
@@ -49,6 +56,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
   if (id.length < 2 || !document.querySelector(id)) return;
   e.preventDefault();
   if (a.dataset.guests) booking.setGuests(+a.dataset.guests);
+  openLegal(id);
   scrollTo(id);
 }));
 
@@ -146,19 +154,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 60%', scrub: true }
   });
 
-  /* 3 · Am Bächle: horizontal walk along the water */
-  const track = document.querySelector('.baechle-track');
-  const dist = () => track.scrollWidth - innerWidth;
-  const walk = gsap.to(track, {
-    x: () => -dist(), ease: 'none',
-    scrollTrigger: { trigger: '.baechle', start: 'top top', end: () => '+=' + dist() * 0.6, pin: '.baechle-pin', scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
-  });
-  document.querySelectorAll('.frame-in img').forEach(img => {
-    gsap.fromTo(img, { xPercent: -8 }, {
-      xPercent: 8, ease: 'none',
-      scrollTrigger: { trigger: img.closest('.frame'), containerAnimation: walk, start: 'left right', end: 'right left', scrub: true }
-    });
-  });
   gsap.from('.baechle-intro h2', {
     yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out',
     scrollTrigger: { trigger: '.baechle', start: 'top 70%' }
@@ -223,6 +218,35 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   });
 
   return () => { name.revert(); words.revert(); };
+});
+
+/* 3 · Am Bächle: wide screens walk sideways along the water, phones scroll straight down */
+mm.add('(prefers-reduced-motion: no-preference) and (min-width: 961px)', () => {
+  const track = document.querySelector('.baechle-track');
+  const dist = () => track.scrollWidth - innerWidth;
+  const walk = gsap.to(track, {
+    x: () => -dist(), ease: 'none',
+    scrollTrigger: { trigger: '.baechle', start: 'top top', end: () => '+=' + dist() * 0.6, pin: '.baechle-pin', scrub: 1, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1 }
+  });
+  document.querySelectorAll('.frame-in img').forEach(img => {
+    gsap.fromTo(img, { xPercent: -8 }, {
+      xPercent: 8, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.frame'), containerAnimation: walk, start: 'left right', end: 'right left', scrub: true }
+    });
+  });
+});
+mm.add('(prefers-reduced-motion: no-preference) and (max-width: 960px)', () => {
+  document.querySelectorAll('.baechle .frame').forEach((f, i) => {
+    const from = i % 2 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+    gsap.from(f.querySelector('.frame-in'), {
+      clipPath: from, duration: 1.3, ease: 'expo.inOut',
+      scrollTrigger: { trigger: f, start: 'top 85%' }
+    });
+    gsap.fromTo(f.querySelector('img'), { yPercent: -6 }, {
+      yPercent: 6, ease: 'none',
+      scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
 });
 
 /* Fonts, images and menu tabs change the page height after start: re-measure when it does */
