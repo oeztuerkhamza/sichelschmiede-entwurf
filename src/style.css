@@ -341,8 +341,26 @@ address { font-style: normal; font-family: var(--f-head); font-size: var(--step-
 .site-footer { background: var(--nacht); color: #bfae96; padding: 4rem var(--gutter) 3rem; overflow: hidden; }
 .footer-name { font-family: var(--f-frak); color: var(--kalk); font-size: clamp(3.5rem, 1rem + 12vw, 13rem); line-height: 0.95; margin: 0 0 1.5rem; }
 .footer-demo { font-size: 0.9rem; opacity: 0.8; }
-.footer-links { display: flex; gap: 1.5rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
 .footer-links a { color: var(--glut); }
+
+/* Map */
+.map { position: relative; height: clamp(22rem, 55vh, 34rem); background: var(--kalk-2); }
+.map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(0.75) sepia(0.12); }
+.map-consent { height: 100%; display: grid; place-content: center; justify-items: center; gap: 1.2rem; padding: 2rem var(--gutter); text-align: center; color: var(--muted); }
+.map-consent p { margin: 0; max-width: 34rem; }
+.map-consent[hidden] { display: none; }
+
+/* Google consent dialog */
+.consent { position: fixed; z-index: 90; inset-inline: 1rem; bottom: 1rem; max-width: 34rem; margin-inline: auto; padding: 1.4rem 1.5rem; background: var(--kalk); color: var(--ink); border-top: 3px solid var(--ochsenblut); border-radius: 4px; box-shadow: 0 18px 60px rgba(20, 12, 6, 0.35); }
+.consent[hidden] { display: none; }
+@media (max-width: 960px) { .consent { bottom: calc(5.2rem + env(safe-area-inset-bottom)); } }
+.consent-title { font: 700 var(--step-1)/1.2 var(--f-head); margin: 0 0 0.5rem; }
+.consent p { margin: 0 0 1rem; font-size: 0.98rem; }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+.consent-actions .btn { justify-content: center; }
+.consent-more { font-size: 0.9rem; color: var(--ochsenblut); }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--glut); text-decoration: underline; cursor: pointer; }
 
 /* Impressum & Datenschutz */
 .legal { background: var(--kalk-2); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; padding: clamp(4rem, 10vh, 6rem) var(--gutter); font-size: 1rem; color: var(--muted); }

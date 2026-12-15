@@ -292,6 +292,14 @@
     </dl>
   </section>
 
+  <!-- Karte (Google Maps, nach Einwilligung) -->
+  <section class="map" id="karte" aria-label="Karte" data-i18n-aria-label="map.label">
+    <div class="map-consent" id="map-consent">
+      <p data-i18n="map.consent">Die Karte wird von Google Maps geladen. Dabei wird Ihre IP-Adresse an Google übertragen.</p>
+      <button class="btn" type="button" id="map-load" data-i18n="map.load">Karte laden</button>
+    </div>
+  </section>
+
   <section class="legal" id="impressum" lang="de" aria-labelledby="imp-title">
     <div>
       <h2 id="imp-title">Impressum</h2>
@@ -306,8 +314,8 @@
     </div>
     <div id="datenschutz">
       <h2>Datenschutz</h2>
-      <p>Diese Vorschau setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriften und Bilder werden vom selben Server geladen, es werden keine Daten an Google Fonts übertragen.</p>
-      <p>Google-Bewertungen werden erst geladen, wenn Sie auf „Google-Bewertungen laden“ klicken. Dann ruft Ihr Browser die Places API der Google Ireland Limited ab, dabei werden unter anderem Ihre IP-Adresse und die Spracheinstellung an Google übertragen, auch in die USA. Ihre Einwilligung wird in Ihrem Browser gespeichert (Local Storage), damit die Bewertungen beim nächsten Besuch direkt erscheinen. Sie können sie widerrufen, indem Sie die Websitedaten im Browser löschen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Siehe die <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+      <p>Diese Vorschau setzt selbst keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriften und Bilder werden vom selben Server geladen, es werden keine Daten an Google Fonts übertragen.</p>
+      <p>Karte und Google-Bewertungen werden erst geladen, wenn Sie beim ersten Besuch auf „Akzeptieren“ oder später auf „Karte laden“ bzw. „Google-Bewertungen laden“ klicken. Dann ruft Ihr Browser Google Maps (eingebettete Karte) und die Places API der Google Ireland Limited ab. Dabei werden unter anderem Ihre IP-Adresse, die aufgerufene Seite und die Spracheinstellung an Google übertragen, auch in die USA; die eingebettete Karte kann Cookies von Google setzen. Ihre Wahl wird in Ihrem Browser gespeichert (Local Storage). Sie können sie jederzeit über „Datenschutz-Einstellungen“ am Seitenende ändern. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Siehe die <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
       <p>Die gewählte Sprache wird nur in Ihrem Browser gespeichert (Local Storage) und nicht übertragen.</p>
       <p>Die Seite wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse in Server-Logs, siehe die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
       <p>Die freien Tage im Kalender sind Beispieldaten und werden im Browser berechnet. Erst wenn Sie auf „Bei Booking.com buchen“, die digitale Speisekarte oder die Karte klicken, öffnen Sie die Seite des jeweiligen Anbieters, für die dessen Datenschutzerklärung gilt.</p>
@@ -325,9 +333,18 @@
 <footer class="site-footer">
   <p class="footer-name">Sichelschmiede</p>
   <p>Hotel &amp; Restaurant, Insel 1, 79098 Freiburg im Breisgau</p>
-  <p class="footer-links"><a href="#impressum">Impressum</a> <a href="#datenschutz">Datenschutz</a></p>
+  <p class="footer-links"><a href="#impressum">Impressum</a> <a href="#datenschutz">Datenschutz</a> <button type="button" class="link-btn" id="consent-open" data-i18n="consent.settings">Datenschutz-Einstellungen</button></p>
   <p data-i18n="footer.demo" class="footer-demo">Entwurf von Breisgau Digital, keine offizielle Website des Hotels. Fotos und Inhalte: Hotel &amp; Restaurant Sichelschmiede.</p>
 </footer>
 
+<div class="consent" id="consent" role="dialog" aria-labelledby="consent-title" hidden>
+  <p class="consent-title" id="consent-title" data-i18n="consent.title">Inhalte von Google</p>
+  <p data-i18n="consent.text">Für die Karte und die Google-Bewertungen lädt diese Seite Inhalte von Google. Dabei werden Ihre IP-Adresse und technische Daten an Google übertragen, auch in die USA. Sie können Ihre Wahl jederzeit unten auf der Seite ändern.</p>
+  <div class="consent-actions">
+    <button class="btn" type="button" id="consent-deny" data-i18n="consent.deny">Ablehnen</button>
+    <button class="btn" type="button" id="consent-accept" data-i18n="consent.accept">Akzeptieren</button>
+  </div>
+  <a class="consent-more" href="#datenschutz" data-i18n="consent.more">Mehr in der Datenschutzerklärung</a>
+</div>
 </body>
 </html>

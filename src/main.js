@@ -6,6 +6,8 @@ import Lenis from 'lenis';
 import { initBooking } from './booking.js';
 import { initSpeisekarte } from './speisekarte.js';
 import { initGoogleReviews } from './google-reviews.js';
+import { initMap } from './map.js';
+import { initConsentBanner } from './consent.js';
 import { loadLang, applyLang, lang, locale } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -16,6 +18,8 @@ applyLang();
 
 const booking = initBooking();
 initGoogleReviews();
+initMap();
+initConsentBanner();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 initSpeisekarte({

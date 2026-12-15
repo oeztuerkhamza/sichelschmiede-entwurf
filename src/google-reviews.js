@@ -1,4 +1,5 @@
 import { t, plural, lang, locale } from './i18n.js';
+import { onConsent, grantConsent } from './consent.js';
 
 // Live Google reviews via the Places API (New) REST endpoint.
 // The key is public by design; restrict it in Google Cloud to this site's
@@ -7,7 +8,6 @@ const KEY = import.meta.env.VITE_GMAPS_KEY;
 const PLACE_ID = 'ChIJpc3CUJgckUcR6qO9Ojnm0Rg';
 const MAPS_SEARCH = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Hotel Sichelschmiede Freiburg');
 const G_LANG = { zh: 'zh-CN' }[lang] || lang;
-const CONSENT = 'g-consent';
 
 async function fetchPlace() {
   const res = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=${G_LANG}`, {
@@ -97,17 +97,6 @@ export function initGoogleReviews() {
     }
   }
 
-  $.load.addEventListener('click', () => {
-    try { localStorage.setItem(CONSENT, '1'); } catch {}
-    start();
-  });
-
-  let consented = false;
-  try { consented = localStorage.getItem(CONSENT) === '1'; } catch {}
-  if (consented) {
-    $.consent.hidden = true;
-    new IntersectionObserver((entries, io) => {
-      if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
-    }, { rootMargin: '600px 0px' }).observe(section);
-  }
+  $.load.addEventListener('click', grantConsent);
+  onConsent(start);
 }
