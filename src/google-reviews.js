@@ -4,7 +4,7 @@ import { t, plural, lang, locale } from './i18n.js';
 // The key is public by design; restrict it in Google Cloud to this site's
 // HTTP referrers and to "Maps JavaScript API" + "Places API (New)".
 const KEY = import.meta.env.VITE_GMAPS_KEY;
-const QUERY = 'Hotel Sichelschmiede, Insel 1, 79098 Freiburg im Breisgau';
+const PLACE_ID = 'ChIJpc3CUJgckUcR6qO9Ojnm0Rg';
 const MAPS_SEARCH = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Hotel Sichelschmiede Freiburg');
 const G_LANG = { zh: 'zh-CN' }[lang] || lang;
 const CONSENT = 'g-consent';
@@ -89,14 +89,10 @@ export function initGoogleReviews() {
     try {
       await loadMaps();
       const { Place } = await google.maps.importLibrary('places');
-      const { places } = await Place.searchByText({
-        textQuery: QUERY,
-        fields: ['displayName', 'rating', 'userRatingCount', 'reviews', 'googleMapsURI'],
-        language: G_LANG,
-        maxResultCount: 1,
-      });
-      if (!places?.[0]?.rating) throw new Error('no place');
-      render(places[0], $);
+      const place = new Place({ id: PLACE_ID, requestedLanguage: G_LANG });
+      await place.fetchFields({ fields: ['rating', 'userRatingCount', 'reviews', 'googleMapsURI'] });
+      if (!place.rating) throw new Error('no rating');
+      render(place, $);
     } catch {
       $.sum.replaceChildren(el('span', 'g-error', t('g.error')));
       $.foot.hidden = false;
