@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initBooking } from './booking.js';
 import { initSpeisekarte } from './speisekarte.js';
+import { initGoogleReviews } from './google-reviews.js';
 import { loadLang, applyLang, lang, locale } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -14,6 +15,7 @@ await loadLang();
 applyLang();
 
 const booking = initBooking();
+initGoogleReviews();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 initSpeisekarte({

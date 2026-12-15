@@ -257,6 +257,28 @@ p { margin: 0 0 1em; }
 .scores dt { color: var(--muted); font-size: 0.95rem; }
 .scores dd { margin: 0; font-family: var(--f-head); font-weight: 700; font-size: var(--step-2); }
 
+/* 6b · Google reviews */
+.greviews { background: var(--kalk); padding: 0 var(--gutter) clamp(5rem, 14vh, 9rem); }
+.greviews-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 2.5rem; border-top: 1px solid rgba(42, 29, 21, 0.2); padding-top: 3rem; margin-bottom: 2rem; }
+.greviews-head h2 { font-size: var(--step-2); }
+.greviews-sum { margin: 0; display: flex; align-items: baseline; gap: 0.8rem; color: var(--muted); }
+.g-rating { font: 700 var(--step-2)/1 var(--f-head); color: var(--ink); }
+.g-stars { color: var(--ochsenblut); letter-spacing: 0.08em; }
+.greviews-consent { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; max-width: 48rem; color: var(--muted); }
+.greviews-consent p { margin: 0; flex: 1 1 20rem; }
+.greviews-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.4rem; }
+.g-review { background: #fff; border-top: 3px solid var(--ochsenblut); padding: 1.3rem 1.4rem; border-radius: 3px; }
+.g-author { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.5rem; font-weight: 700; }
+.g-author img { border-radius: 50%; }
+.g-author a { color: var(--ink); text-decoration: none; }
+.g-author a:hover { text-decoration: underline; }
+.g-meta { display: flex; gap: 0.8rem; align-items: baseline; margin: 0 0 0.7rem; font-size: 0.9rem; color: var(--muted); }
+.g-text { margin: 0; font-size: 0.98rem; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.greviews-foot { margin: 1.6rem 0 0; font-size: 0.9rem; color: var(--muted); display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.greviews-foot a { color: var(--ochsenblut); }
+.g-error { color: var(--muted); }
+.greviews-consent[hidden], .greviews-foot[hidden] { display: none; }
+
 /* 7 · Ledger */
 .ledger { background: var(--kalk-2); padding: clamp(5rem, 14vh, 9rem) var(--gutter); }
 .ledger-head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem 4rem; align-items: end; margin-bottom: 2.5rem; }

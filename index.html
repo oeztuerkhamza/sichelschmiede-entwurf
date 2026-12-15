@@ -228,6 +228,20 @@
     </div>
   </section>
 
+  <!-- 6b · Google-Bewertungen (live, nach Einwilligung) -->
+  <section class="greviews" id="google-bewertungen" aria-labelledby="greviews-title" hidden>
+    <div class="greviews-head">
+      <h2 id="greviews-title" data-i18n="g.title">Bewertungen auf Google</h2>
+      <p class="greviews-sum" id="g-sum" aria-live="polite"></p>
+    </div>
+    <div class="greviews-consent" id="g-consent">
+      <p data-i18n="g.consent">Die Bewertungen werden direkt von Google geladen. Dabei wird Ihre IP-Adresse an Google übertragen.</p>
+      <button class="btn" type="button" id="g-load" data-i18n="g.load">Google-Bewertungen laden</button>
+    </div>
+    <ul class="greviews-list" id="g-list"></ul>
+    <p class="greviews-foot" id="g-foot" hidden><span data-i18n="g.via">Bewertungen von Google</span> <a id="g-all" target="_blank" rel="noopener" data-i18n="g.all">Alle Bewertungen auf Google</a></p>
+  </section>
+
   <!-- 7 · Gästebuch -->
   <section class="ledger" id="gaestebuch" aria-labelledby="ledger-title">
     <div class="ledger-head">
@@ -292,7 +306,8 @@
     </div>
     <div id="datenschutz">
       <h2>Datenschutz</h2>
-      <p>Diese Vorschau setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriften und Bilder werden vom selben Server geladen, es werden keine Daten an Google Fonts oder Kartendienste übertragen.</p>
+      <p>Diese Vorschau setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriften und Bilder werden vom selben Server geladen, es werden keine Daten an Google Fonts übertragen.</p>
+      <p>Google-Bewertungen werden erst geladen, wenn Sie auf „Google-Bewertungen laden“ klicken. Dann ruft Ihr Browser die Google Maps JavaScript API der Google Ireland Limited ab, dabei werden unter anderem Ihre IP-Adresse und die Spracheinstellung an Google übertragen, auch in die USA. Ihre Einwilligung wird in Ihrem Browser gespeichert (Local Storage), damit die Bewertungen beim nächsten Besuch direkt erscheinen. Sie können sie widerrufen, indem Sie die Websitedaten im Browser löschen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Siehe die <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
       <p>Die gewählte Sprache wird nur in Ihrem Browser gespeichert (Local Storage) und nicht übertragen.</p>
       <p>Die Seite wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse in Server-Logs, siehe die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
       <p>Die freien Tage im Kalender sind Beispieldaten und werden im Browser berechnet. Erst wenn Sie auf „Bei Booking.com buchen“, die digitale Speisekarte oder die Karte klicken, öffnen Sie die Seite des jeweiligen Anbieters, für die dessen Datenschutzerklärung gilt.</p>
