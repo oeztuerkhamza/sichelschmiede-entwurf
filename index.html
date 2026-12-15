@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#1c130d">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preload" href="/fonts/unifrakturmaguntia-normal-5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/reel/v1.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/reel/p1.webp" as="image" media="(min-aspect-ratio: 5/4) and (min-width: 900px)" fetchpriority="high">
+<link rel="preload" href="/reel/v1.webp" as="image" media="not all and (min-aspect-ratio: 5/4) and (min-width: 900px)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,9 +62,7 @@
   <section class="intro" id="top" aria-labelledby="intro-title">
     <div class="intro-stage">
       <div class="intro-reel" aria-hidden="true">
-        <div class="reel-lane lane-side" data-lane="left"></div>
-        <div class="reel-lane lane-main" data-lane="main"><img class="reel-poster" src="/reel/v1.webp" alt="" width="720" height="1280" fetchpriority="high"></div>
-        <div class="reel-lane lane-side" data-lane="right"></div>
+        <div class="reel-lane" data-lane="main"><picture><source media="(min-aspect-ratio: 5/4) and (min-width: 900px)" srcset="/reel/p1.webp"><img class="reel-poster" src="/reel/v1.webp" alt="" fetchpriority="high"></picture></div>
       </div>
       <div class="intro-shade" aria-hidden="true"></div>
       <div class="intro-copy">
@@ -95,7 +94,7 @@
         <figure class="frame f-tall"><div class="frame-in"><img src="/img/terrasse-baechle.webp" alt="Terrasse mit roten Schirmen über dem Bächle" data-i18n-alt="baechle.alt1" loading="lazy"></div><figcaption data-i18n="baechle.cap1">Die Terrasse über dem Wasser</figcaption></figure>
         <figure class="frame f-wide"><div class="frame-in"><img src="/img/haus-baechle.webp" alt="Die Sichelschmiede hinter dem Bächle, Fahrräder am Geländer" data-i18n-alt="baechle.alt2" loading="lazy"></div><figcaption data-i18n="baechle.cap2">Von gegenüber, über das Bächle</figcaption></figure>
         <figure class="frame f-low"><div class="frame-in"><img src="/img/biergarten.webp" alt="Biergarten unter Bäumen mit Sonnenschirmen" data-i18n-alt="baechle.alt3" loading="lazy"></div><figcaption data-i18n="baechle.cap3">Biergarten im Sommer</figcaption></figure>
-        <figure class="frame f-tall"><div class="frame-in"><img src="/img/haus-ecke.webp" alt="Das weiße Eckhaus in der Altstadtgasse" data-i18n-alt="baechle.alt4" loading="lazy"></div><figcaption>Insel 1</figcaption></figure>
+        <figure class="frame f-tall"><div class="frame-in"><img src="/reel/p10.webp" alt="Das weiße Eckhaus in der Altstadtgasse" data-i18n-alt="baechle.alt4" loading="lazy"></div><figcaption>Insel 1</figcaption></figure>
         <figure class="frame f-wide"><div class="frame-in"><img src="/img/balkon.webp" alt="Holzbalkon mit gedecktem Tisch über den Dächern" data-i18n-alt="baechle.alt5" loading="lazy"></div><figcaption data-i18n="baechle.cap5">Frühstück auf dem Balkon</figcaption></figure>
         <dl class="baechle-facts">
           <div><dt>Schwabentor</dt><dd>200 m</dd></div>
@@ -110,8 +109,8 @@
   <!-- 4 · Restaurant -->
   <section class="lantern" id="restaurant" aria-labelledby="rest-title">
     <div class="lantern-stage">
-      <img class="lantern-dark" src="/img/gaststube-gang.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="lantern-lit" src="/img/gaststube-gang.webp" alt="Die Gaststube der Sichelschmiede mit Holzdecke, Laternen und roten Bänken" data-i18n-alt="rest.alt" loading="lazy">
+      <img class="lantern-dark" src="/reel/p3.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="lantern-lit" src="/reel/p3.webp" alt="Die Gaststube der Sichelschmiede mit Holzdecke, Laternen und roten Bänken" data-i18n-alt="rest.alt" loading="lazy">
       <div class="lantern-copy">
         <p data-i18n="rest.kicker" class="lantern-kicker">Restaurant Sichelschmiede</p>
         <h2 data-i18n-ini="rest.title" id="rest-title"><span class="ini">B</span>ei Laternenlicht</h2>
@@ -134,10 +133,10 @@
       <h2 data-i18n="stube.title" id="stube-title">Die Gaststube</h2>
       <p data-i18n="stube.text">Fachwerk und dunkles Holz, rote Eckbänke, bunte Bleiglasfenster und Bilder an jeder freien Stelle der Wand. Abends brennen Kerzen und Laternen auf den Tischen.</p>
     </div>
-    <figure class="st st-1"><div class="st-in"><img src="/img/gaststube-nische.webp" alt="Eckbank mit gedecktem Tisch, an der Wand gerahmte Bilder" data-i18n-alt="stube.alt1" loading="lazy"></div><figcaption data-i18n="stube.cap1">Die Eckbank</figcaption></figure>
-    <figure class="st st-2"><div class="st-in"><img src="/img/kerzentisch.webp" alt="Gedeckter Tisch mit Kerzen unter Fachwerkbalken" data-i18n-alt="stube.alt2" loading="lazy"></div><figcaption data-i18n="stube.cap2">Abends bei Kerzenlicht</figcaption></figure>
-    <figure class="st st-3"><div class="st-in"><img src="/img/bar.webp" alt="Holztheke mit Barhockern und Laterne" data-i18n-alt="stube.alt3" loading="lazy"></div><figcaption data-i18n="stube.cap3">Die Theke</figcaption></figure>
-    <figure class="st st-4"><div class="st-in"><img src="/img/gaststube-fenster.webp" alt="Buntes Bleiglasfenster über einem runden Tisch" data-i18n-alt="stube.alt4" loading="lazy"></div><figcaption data-i18n="stube.cap4">Bleiglas und Holz</figcaption></figure>
+    <figure class="st st-1"><div class="st-in"><img src="/reel/p6.webp" alt="Eckbank mit gedecktem Tisch, an der Wand gerahmte Bilder" data-i18n-alt="stube.alt1" loading="lazy"></div><figcaption data-i18n="stube.cap1">Die Eckbank</figcaption></figure>
+    <figure class="st st-2"><div class="st-in"><img src="/reel/p1.webp" alt="Gedeckter Tisch mit Kerzen unter Fachwerkbalken" data-i18n-alt="stube.alt2" loading="lazy"></div><figcaption data-i18n="stube.cap2">Abends bei Kerzenlicht</figcaption></figure>
+    <figure class="st st-3"><div class="st-in"><img src="/reel/p4.webp" alt="Holztheke mit Barhockern und Laterne" data-i18n-alt="stube.alt3" loading="lazy"></div><figcaption data-i18n="stube.cap3">Die Theke</figcaption></figure>
+    <figure class="st st-4"><div class="st-in"><img src="/reel/p2.webp" alt="Ovaler Tisch unter Wandtellern und gerahmten Bildern" data-i18n-alt="stube.alt4" loading="lazy"></div><figcaption data-i18n="stube.cap4">Teller und Bilder an der Wand</figcaption></figure>
   </section>
 
   <section class="kitchen" id="speisekarte" aria-labelledby="kitchen-title">

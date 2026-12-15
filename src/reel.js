@@ -1,15 +1,13 @@
 import { t } from './i18n.js';
 
 // Intro background: films and photos of the house, muted.
-// Wide screens get three portrait panels like a film strip (films in the middle, photos either side);
-// narrow screens get the middle panel only, with films and photos in turn.
+// Wide screens show the wide room photos edge to edge (the portrait films would be cropped to a strip);
+// narrow screens show the films and the photos in turn.
 // v = film (public/reel/vN.mp4, still frame vN.webp), p = photo (public/reel/pN.webp), h = /img/hero.webp
 const LANES = {
-  main: { wide: ['v1', 'v2', 'v3'], narrow: ['v1', 'p10', 'p5', 'p1', 'p6', 'v2', 'p2', 'p3', 'h', 'v3', 'p7', 'p11', 'p9', 'p4'] },
-  left: { wide: ['p5', 'p1', 'p6', 'p3', 'p2', 'p4'], offset: 0 },
-  right: { wide: ['p10', 'p7', 'h', 'p11', 'p9', 'p8'], offset: 3250 },
+  main: { wide: ['p1', 'h', 'p3', 'p5', 'p2', 'p4', 'p6'], narrow: ['v1', 'p10', 'p5', 'p1', 'p6', 'v2', 'p2', 'p3', 'h', 'v3', 'p7', 'p11', 'p9', 'p4'] },
 };
-const PHOTO_MS = 6500;
+const PHOTO_MS = 5000;
 const FADE_MS = 1400;
 
 export function initReel() {
@@ -56,7 +54,7 @@ export function initReel() {
     slides.forEach(s => el.appendChild(s));
     slides[0].classList.add('is-on');
     prepare(slides[0]);
-    lanes.push({ slides, cur: 0, timer: 0, offset: cfg.offset ?? 0, first: true });
+    lanes.push({ slides, cur: 0, timer: 0 });
   }
   if (still) return;
 
@@ -71,9 +69,8 @@ export function initReel() {
       v.onended = () => next(lane);
       v.play().catch(() => { lane.timer = setTimeout(() => next(lane), PHOTO_MS); }); // autoplay refused: hold the still
     } else {
-      lane.timer = setTimeout(() => next(lane), PHOTO_MS + (lane.first ? lane.offset : 0));
+      lane.timer = setTimeout(() => next(lane), PHOTO_MS);
     }
-    lane.first = false;
   }
 
   function next(lane) {
