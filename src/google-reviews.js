@@ -1,24 +1,20 @@
 import { t, plural, lang, locale } from './i18n.js';
 
-// Live Google reviews via the Maps JavaScript API (Places, New).
+// Live Google reviews via the Places API (New) REST endpoint.
 // The key is public by design; restrict it in Google Cloud to this site's
-// HTTP referrers and to "Maps JavaScript API" + "Places API (New)".
+// HTTP referrers and to "Places API (New)".
 const KEY = import.meta.env.VITE_GMAPS_KEY;
 const PLACE_ID = 'ChIJpc3CUJgckUcR6qO9Ojnm0Rg';
 const MAPS_SEARCH = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Hotel Sichelschmiede Freiburg');
 const G_LANG = { zh: 'zh-CN' }[lang] || lang;
 const CONSENT = 'g-consent';
 
-function loadMaps() {
-  return new Promise((resolve, reject) => {
-    window.__gmReady = resolve;
-    window.gm_authFailure = () => reject(new Error('auth'));
-    const s = document.createElement('script');
-    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(KEY)}&v=weekly&loading=async&language=${G_LANG}&callback=__gmReady`;
-    s.async = true;
-    s.onerror = reject;
-    document.head.append(s);
+async function fetchPlace() {
+  const res = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=${G_LANG}`, {
+    headers: { 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri' },
   });
+  if (!res.ok) throw new Error(`Places API ${res.status}`);
+  return res.json();
 }
 
 const el = (tag, cls, text) => {
@@ -42,13 +38,13 @@ function render(place, $) {
     stars(place.rating),
     el('span', 'g-count', plural('g.count', place.userRatingCount)),
   );
-  $.list.replaceChildren(...(place.reviews || []).filter(r => r.text).map(r => {
+  $.list.replaceChildren(...(place.reviews || []).filter(r => r.text?.text).map(r => {
     const li = el('li', 'g-review');
     const who = el('p', 'g-author');
     const a = r.authorAttribution;
-    if (a?.photoURI) {
+    if (a?.photoUri) {
       const img = el('img');
-      img.src = a.photoURI; img.alt = ''; img.width = 36; img.height = 36;
+      img.src = a.photoUri; img.alt = ''; img.width = 36; img.height = 36;
       img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
       who.append(img);
     }
@@ -57,12 +53,12 @@ function render(place, $) {
     who.append(name);
     const meta = el('p', 'g-meta');
     meta.append(stars(r.rating), el('span', null, r.relativePublishTimeDescription || ''));
-    const text = el('p', 'g-text', r.text);
-    if (r.textLanguageCode) text.lang = r.textLanguageCode;
+    const text = el('p', 'g-text', r.text.text);
+    if (r.text.languageCode) text.lang = r.text.languageCode;
     li.append(who, meta, text);
     return li;
   }));
-  $.all.href = place.googleMapsURI || MAPS_SEARCH;
+  $.all.href = place.googleMapsUri || MAPS_SEARCH;
   $.foot.hidden = false;
 }
 
@@ -87,13 +83,11 @@ export function initGoogleReviews() {
     $.consent.hidden = true;
     section.setAttribute('aria-busy', 'true');
     try {
-      await loadMaps();
-      const { Place } = await google.maps.importLibrary('places');
-      const place = new Place({ id: PLACE_ID, requestedLanguage: G_LANG });
-      await place.fetchFields({ fields: ['rating', 'userRatingCount', 'reviews', 'googleMapsURI'] });
+      const place = await fetchPlace();
       if (!place.rating) throw new Error('no rating');
       render(place, $);
-    } catch {
+    } catch (err) {
+      console.warn('Google reviews:', err);
       $.sum.replaceChildren(el('span', 'g-error', t('g.error')));
       $.foot.hidden = false;
     } finally {
