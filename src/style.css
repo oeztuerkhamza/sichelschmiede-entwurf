@@ -99,18 +99,21 @@ p { margin: 0 0 1em; }
 /* 1 · Intro */
 .intro { height: 100vh; height: 100svh; position: relative; background: var(--nacht); }
 .intro-stage { position: relative; height: 100%; overflow: hidden; display: grid; place-items: center; }
-.intro-reel { position: absolute; inset: 0; overflow: hidden; }
-.reel-item { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease); }
+.intro-reel { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: var(--nacht); }
+.reel-lane { position: relative; overflow: hidden; background: var(--nacht); }
+.lane-side { display: none; }
+.reel-poster, .reel-item, .reel-fg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel-poster, .reel-fg { object-fit: cover; }
+.reel-item { opacity: 0; transition: opacity 1.4s var(--ease); }
 .reel-item.is-on { opacity: 1; }
-.reel-fg, .reel-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.reel-bg { display: none; }
 img.reel-fg { transform-origin: 50% 60%; }
-.reel-item.is-on img.reel-fg { animation: reel-drift 8s linear both; }
-@keyframes reel-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
-/* Portrait films and photos on wide screens: whole, on a blurred copy of themselves */
-@media (min-aspect-ratio: 1 / 1) {
-  .reel-item.is-tall .reel-bg { display: block; filter: blur(36px) brightness(0.55); transform: scale(1.15); }
-  .reel-item.is-tall .reel-fg { object-fit: contain; animation: none; }
+.reel-item.is-on img.reel-fg { animation: reel-drift 9s linear both; }
+@keyframes reel-drift { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+/* Wide screens: three portrait panels, a film strip with brass seams */
+@media (min-aspect-ratio: 5 / 4) and (min-width: 900px) {
+  .intro-reel { grid-template-columns: 1fr 1.12fr 1fr; gap: 3px; background: linear-gradient(var(--messing), #6e5427); }
+  .lane-side { display: block; }
+  .lane-side .reel-fg, .lane-side .reel-poster { filter: saturate(0.85) brightness(0.8); }
 }
 .reel-toggle {
   position: absolute; right: 1.2rem; bottom: 1.6rem; z-index: 2; width: 2.6rem; height: 2.6rem;
@@ -120,7 +123,7 @@ img.reel-fg { transform-origin: 50% 60%; }
 .reel-toggle:hover, .reel-toggle:focus-visible { opacity: 1; }
 .reel-toggle::before { content: ''; width: 0.7rem; height: 0.8rem; border-inline: 0.22rem solid currentColor; box-sizing: border-box; }
 .reel-toggle[aria-pressed="true"]::before { width: 0; height: 0; border: 0.45rem solid transparent; border-left: 0.75rem solid currentColor; border-right: 0; margin-left: 0.2rem; }
-.intro-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, rgba(28,19,13,0.05) 0%, rgba(28,19,13,0.55) 70%, rgba(28,19,13,0.85) 100%); }
+.intro-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 52%, rgba(28,19,13,0.5) 0%, rgba(28,19,13,0.2) 60%, rgba(28,19,13,0) 100%), linear-gradient(rgba(28,19,13,0.55), rgba(28,19,13,0) 22%, rgba(28,19,13,0) 70%, rgba(28,19,13,0.75)); }
 .intro-copy { position: relative; text-align: center; color: var(--kalk); padding: 0 var(--gutter); }
 .intro-place, .intro-years { text-shadow: 0 1px 18px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.6); }
 .intro-place { font-family: var(--f-head); font-style: italic; font-size: var(--step-1); color: var(--glut); margin-bottom: 0.4rem; }

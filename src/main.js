@@ -125,12 +125,17 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   const name = SplitText.create('.intro-name', { type: 'chars', charsClass: 'char' });
   gsap.from(name.chars, { yPercent: 60, opacity: 0, filter: 'blur(12px)', duration: 1.4, ease: 'expo.out', stagger: 0.045, delay: 0.2 });
   gsap.from('.intro-place, .intro-years', { opacity: 0, y: 14, duration: 1.2, ease: 'power3.out', delay: 0.9, stagger: 0.15 });
-  gsap.from('.intro-reel', { scale: 1.08, duration: 2.6, ease: 'power2.out' });
+  // The panels open from the middle outwards, like shutters on the old window.
+  gsap.from('.reel-lane', { clipPath: 'inset(50% 0% 50% 0%)', duration: 1.6, ease: 'expo.inOut', stagger: { each: 0.22, from: 'center' } });
+  gsap.from('.reel-lane > *', { scale: 1.25, duration: 2.8, ease: 'power3.out', stagger: { each: 0.22, from: 'center' } });
 
   gsap.timeline({
     scrollTrigger: { trigger: '.intro', start: 'top top', end: '+=160%', pin: true, scrub: 0.8, anticipatePin: 1 }
   })
     .to('.scroll-cue', { opacity: 0, duration: 0.1 }, 0)
+    .to('.lane-side:first-child', { yPercent: -8, ease: 'none', duration: 1 }, 0)
+    .to('.lane-side:last-child', { yPercent: 8, ease: 'none', duration: 1 }, 0)
+    .to('.lane-main', { scale: 0.94, ease: 'power1.inOut', duration: 1 }, 0)
     .to('.y-then', { opacity: 0, y: -16, duration: 0.25 }, 0.25)
     .fromTo('.y-now', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25 }, 0.45)
     .to('.intro-name', { scale: 0.86, y: '-6vh', ease: 'power1.inOut', duration: 1 }, 0)

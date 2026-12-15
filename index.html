@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1c130d">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preload" href="/fonts/unifrakturmaguntia-normal-5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/hero.webp" as="image">
+<link rel="preload" href="/reel/v1.webp" as="image" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,8 +60,10 @@
   <!-- 1 · Damals / heute -->
   <section class="intro" id="top" aria-labelledby="intro-title">
     <div class="intro-stage">
-      <div class="intro-reel">
-        <div class="reel-item is-on"><img class="reel-fg" src="/img/hero.webp" alt="Die Sichelschmiede heute, mit Terrasse am Bächle" data-i18n-alt="intro.altNew" width="1920" height="1080"></div>
+      <div class="intro-reel" aria-hidden="true">
+        <div class="reel-lane lane-side" data-lane="left"></div>
+        <div class="reel-lane lane-main" data-lane="main"><img class="reel-poster" src="/reel/v1.webp" alt="" width="720" height="1280" fetchpriority="high"></div>
+        <div class="reel-lane lane-side" data-lane="right"></div>
       </div>
       <div class="intro-shade" aria-hidden="true"></div>
       <div class="intro-copy">
