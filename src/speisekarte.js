@@ -1,10 +1,14 @@
-import KARTE from './speisekarte.json';
+import { lang, t } from './i18n.js';
 
-// Tabs for the Speisekarte. Data comes from the restaurant's current menu.
-export function initSpeisekarte({ onShow } = {}) {
+// Same data as the digital menu at breisgau-digital.de/m/sichelschmiede, one file per language.
+const menus = import.meta.glob('./menu/*.json');
+
+export async function initSpeisekarte({ onShow } = {}) {
   const tabsEl = document.querySelector('.sk-tabs');
   const panel = document.querySelector('.sk-panel');
   if (!tabsEl || !panel) return;
+  const load = menus[`./menu/${lang}.json`] || menus['./menu/de.json'];
+  const karte = (await load()).default;
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -13,8 +17,8 @@ export function initSpeisekarte({ onShow } = {}) {
     return n;
   };
 
-  const tabs = KARTE.map((section, i) => {
-    const b = el('button', 'sk-tab', section.tab);
+  const tabs = karte.map((_, i) => {
+    const b = el('button', 'sk-tab', t(`menu.tab${i + 1}`));
     b.type = 'button';
     b.id = 'sk-tab-' + i;
     b.setAttribute('role', 'tab');
@@ -26,29 +30,33 @@ export function initSpeisekarte({ onShow } = {}) {
   tabsEl.addEventListener('keydown', e => {
     const cur = tabs.indexOf(document.activeElement);
     if (cur < 0) return;
-    const next = e.key === 'ArrowRight' ? cur + 1 : e.key === 'ArrowLeft' ? cur - 1 : null;
-    if (next === null) return;
+    const rtl = document.documentElement.dir === 'rtl';
+    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+    if (!step) return;
     e.preventDefault();
-    const i = (next + tabs.length) % tabs.length;
+    const i = (cur + step + tabs.length) % tabs.length;
     tabs[i].focus();
     show(i);
   });
 
   function show(i) {
-    tabs.forEach((t, n) => {
-      t.setAttribute('aria-selected', String(n === i));
-      t.tabIndex = n === i ? 0 : -1;
+    tabs.forEach((tab, n) => {
+      tab.setAttribute('aria-selected', String(n === i));
+      tab.tabIndex = n === i ? 0 : -1;
     });
     panel.setAttribute('aria-labelledby', tabs[i].id);
-    panel.replaceChildren(...KARTE[i].groups.map(g => {
+    panel.replaceChildren(...karte[i].map(g => {
       const wrap = el('div', 'sk-group');
       wrap.appendChild(el('h3', null, g.title));
+      if (g.note) wrap.appendChild(el('p', 'sk-note', g.note));
       const ul = el('ul');
-      g.items.forEach(it => {
+      g.items.forEach(([name, price, desc]) => {
         const li = el('li');
-        li.appendChild(el('span', null, it.name));
-        li.appendChild(el('b', null, it.price));
-        if (it.desc) li.appendChild(el('small', null, it.desc));
+        li.appendChild(el('span', null, name));
+        const b = el('b', null, price);
+        b.dir = 'ltr';
+        li.appendChild(b);
+        if (desc) li.appendChild(el('small', null, desc));
         ul.appendChild(li);
       });
       wrap.appendChild(ul);

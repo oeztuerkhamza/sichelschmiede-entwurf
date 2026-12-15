@@ -8,7 +8,7 @@
  */
 const ROOMS = [
   {
-    id: 'ez', name: 'Einzelzimmer', units: 1, maxGuests: 1, size: null, fromPrice: 116,
+    id: 'ez', name: 'Einzelzimmer', units: 1, maxGuests: 1, size: null, fromPrice: 99,
     beds: '1 Einzelbett',
     features: ['Stadtblick', 'Eigenes Bad mit Dusche und WC', 'Flachbild-TV', 'Minibar'],
     text: 'Ein kleines, warmes Zimmer mit Holzvertäfelung für alle, die allein in Freiburg unterwegs sind.',
@@ -22,14 +22,14 @@ const ROOMS = [
     images: [['economy', 'Doppelbett unter dunklen Dachbalken']]
   },
   {
-    id: 'dz', name: 'Doppelzimmer', units: 4, maxGuests: 2, size: 18, fromPrice: 143,
+    id: 'dz', name: 'Doppelzimmer', units: 4, maxGuests: 2, size: 18, fromPrice: 119,
     beds: '1 Doppelbett',
     features: ['Stadtblick', 'Eigenes Bad mit Dusche und WC', 'Flachbild-TV', 'Minibar'],
     text: 'Massive Holzbetten, alte Bilder und Blick auf die Altstadt. Vier dieser Zimmer gibt es im Haus.',
     images: [['dz', 'Doppelzimmer mit Holzbett und Gemälde über dem Kopfende'], ['dz-2', 'Helles Doppelzimmer mit Holzdecke'], ['dz-3', 'Doppelzimmer unter der Dachschräge']]
   },
   {
-    id: 'suite', name: 'Familiensuite', units: 1, maxGuests: 4, size: 48, fromPrice: 260,
+    id: 'suite', name: 'Familiensuite', units: 1, maxGuests: 4, size: 48, fromPrice: 139,
     beds: '1 Doppelbett, 1 Schlafsofa, 1 Futonbett',
     features: ['Stadtblick', 'Badewanne', 'Kühlschrank und Wasserkocher', 'Flachbild-TV', 'Minibar'],
     text: '48 m² unter alten Balken, mit Sitzecke und Badewanne. Platz für bis zu vier Personen.',

@@ -5,8 +5,13 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initBooking } from './booking.js';
 import { initSpeisekarte } from './speisekarte.js';
+import { loadLang, applyLang, lang, locale } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+
+// Text first, so animations split and measure the translated page.
+await loadLang();
+applyLang();
 
 const booking = initBooking();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +19,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 initSpeisekarte({
   onShow: panel => {
     if (!reduce) gsap.from(panel.querySelectorAll('h3, li'), { opacity: 0, y: 12, duration: 0.6, ease: 'power3.out', stagger: 0.025, overwrite: true });
-    ScrollTrigger.refresh();
   }
 });
 
@@ -69,6 +73,7 @@ if (stage) {
 
 /* Rooms: the visual follows the chapter you are reading (also without motion) */
 const rvs = [...document.querySelectorAll('.rv')];
+const roomEls = [...document.querySelectorAll('.room')];
 const rvIndex = [...document.querySelectorAll('.rv-index li')];
 let current = 0;
 function showRoom(i) {
@@ -77,17 +82,22 @@ function showRoom(i) {
   current = i;
   rvIndex.forEach((li, n) => li.classList.toggle('is-on', n === i));
   if (reduce) { rvs.forEach((im, n) => im.classList.toggle('is-on', n === i)); return; }
-  gsap.set(next, { zIndex: 2 });
+  rvs.forEach(im => { if (im !== prev && im !== next) gsap.set(im, { zIndex: 0 }); });
   gsap.set(prev, { zIndex: 1 });
+  gsap.set(next, { zIndex: 2 });
   gsap.fromTo(next, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.1, ease: 'expo.out', overwrite: true });
   gsap.to(prev, { scale: 1.06, duration: 1.1, ease: 'expo.out' });
 }
-document.querySelectorAll('.room').forEach(room => {
-  ScrollTrigger.create({
-    trigger: room, start: 'top 55%', end: 'bottom 55%',
-    onToggle: self => self.isActive && showRoom(+room.dataset.room)
-  });
-});
+// Measured live on every scroll, so late layout changes above cannot leave it stale.
+const pickRoom = () => {
+  const line = innerHeight * 0.55;
+  let i = 0;
+  roomEls.forEach((r, n) => { if (r.getBoundingClientRect().top <= line) i = n; });
+  showRoom(i);
+};
+addEventListener('scroll', pickRoom, { passive: true });
+addEventListener('resize', pickRoom);
+pickRoom();
 
 /* Count-up scores */
 document.querySelectorAll('.count').forEach(el => {
@@ -95,7 +105,7 @@ document.querySelectorAll('.count').forEach(el => {
   const obj = { v: reduce ? to : to - 3 };
   ScrollTrigger.create({
     trigger: el, start: 'top 85%', once: true,
-    onEnter: () => gsap.to(obj, { v: to, duration: reduce ? 0 : 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = obj.v.toFixed(1).replace('.', ','); } })
+    onEnter: () => gsap.to(obj, { v: to, duration: reduce ? 0 : 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = obj.v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } })
   });
 });
 
@@ -122,8 +132,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     .to('.intro-shade', { opacity: 0.85, duration: 1 }, 0);
 
   /* 2 · Statement: words light up as you read */
-  const words = SplitText.create('.statement-text', { type: 'words', wordsClass: 'word' });
-  gsap.to(words.words, {
+  const words = SplitText.create('.statement-text', { type: lang === 'zh' ? 'chars' : 'words', wordsClass: 'word', charsClass: 'word' });
+  gsap.to(lang === 'zh' ? words.chars : words.words, {
     opacity: 1, stagger: 0.1, ease: 'none',
     scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 60%', scrub: true }
   });
@@ -207,5 +217,14 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   return () => { name.revert(); words.revert(); };
 });
 
-/* Images load late: recalc pin lengths when they arrive */
+/* Fonts, images and menu tabs change the page height after start: re-measure when it does */
+let lastH = 0, refreshTimer;
+new ResizeObserver(() => {
+  const h = document.body.scrollHeight;
+  if (Math.abs(h - lastH) < 2) return;
+  lastH = h;
+  clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+}).observe(document.body);
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
 addEventListener('load', () => ScrollTrigger.refresh());
