@@ -8,6 +8,7 @@ import { initSpeisekarte } from './speisekarte.js';
 import { initGoogleReviews } from './google-reviews.js';
 import { initMap } from './map.js';
 import { initConsentBanner } from './consent.js';
+import { initReel } from './reel.js';
 import { loadLang, applyLang, lang, locale } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -20,6 +21,7 @@ const booking = initBooking();
 initGoogleReviews();
 initMap();
 initConsentBanner();
+initReel();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 initSpeisekarte({
@@ -119,19 +121,16 @@ document.querySelectorAll('.count').forEach(el => {
 const mm = gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)', () => {
 
-  /* 1 · Intro: the old photo, then lantern light opens onto today */
+  /* 1 · Intro: films and photos of the house behind the name */
   const name = SplitText.create('.intro-name', { type: 'chars', charsClass: 'char' });
   gsap.from(name.chars, { yPercent: 60, opacity: 0, filter: 'blur(12px)', duration: 1.4, ease: 'expo.out', stagger: 0.045, delay: 0.2 });
   gsap.from('.intro-place, .intro-years', { opacity: 0, y: 14, duration: 1.2, ease: 'power3.out', delay: 0.9, stagger: 0.15 });
-  gsap.from('.intro-old', { scale: 1.12, duration: 2.6, ease: 'power2.out' });
+  gsap.from('.intro-reel', { scale: 1.08, duration: 2.6, ease: 'power2.out' });
 
   gsap.timeline({
     scrollTrigger: { trigger: '.intro', start: 'top top', end: '+=160%', pin: true, scrub: 0.8, anticipatePin: 1 }
   })
     .to('.scroll-cue', { opacity: 0, duration: 0.1 }, 0)
-    .to('.intro-new', { clipPath: 'circle(75% at 50% 55%)', ease: 'power2.inOut', duration: 1 }, 0)
-    .fromTo('.intro-new', { scale: 1.25 }, { scale: 1, ease: 'power2.out', duration: 1 }, 0)
-    .to('.intro-old', { scale: 0.92, ease: 'none', duration: 1 }, 0)
     .to('.y-then', { opacity: 0, y: -16, duration: 0.25 }, 0.25)
     .fromTo('.y-now', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25 }, 0.45)
     .to('.intro-name', { scale: 0.86, y: '-6vh', ease: 'power1.inOut', duration: 1 }, 0)
